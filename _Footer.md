@@ -1,0 +1,1 @@
+[Source manual](https://github.com/SimonHeggie/HandOff/tree/main/handoff/manual) · [HandOff repository](https://github.com/SimonHeggie/HandOff) · Generated from source; please report errors in the main repository.
