@@ -14,6 +14,8 @@ Set the destination format in Additional Outputs. Use **Tag Compatibility** to s
 
 For layered OCA animation, enable an **.OCA** destination and use Blender's **Render Animation**. The rendered animation range is published as standard OCA frame sequences with relative image assets. Keep the OCA file beside its image folder. Frame Step becomes exposure holds; Render Image publishes a still. Other document formats continue to publish the final rendered frame.
 
+For OCA, the document's layer arrays determine stacking order; exported frame assets use names such as `Hood_FG_00000.png` without a separate layer-order prefix. OCA and SVG outputs offer **Trim Whitespace**, on by default. It removes only fully zero RGBA borders from frame images or embedded PNG fallbacks while preserving their document coordinates and original canvas dimensions. Nonzero RGB values under transparent pixels are preserved; turn this option off if full-size image assets are needed.
+
 Use **Retry Export (No Render)** to reconvert compatible cached pixels after changes to names, Collection tags and supported output settings.
 
 The [Tag compatibility](https://github.com/SimonHeggie/HandOff/wiki/Tag-compatibility) reference compares shared functions across ecosystems. Open the relevant topic for syntax, scope and limitations.
