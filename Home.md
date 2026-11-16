@@ -27,7 +27,8 @@ Start with **[Getting started](Getting-started)**, or choose a chapter below.
 
 ## Downloads and support
 
-- [Current alpha release (v0.7.51-alpha.1)](https://github.com/SimonHeggie/HandOff/releases/tag/v0.7.51-alpha.1) (or [all releases](https://github.com/SimonHeggie/HandOff/releases))
+- [Current HandOff releases](https://github.com/SimonHeggie/HandOff/releases)
+- [Historical release notes](https://github.com/SimonHeggie/HandOff/blob/main/docs/HISTORICAL_GITHUB_RELEASE_NOTES.md)
 - [Repository and project overview](https://github.com/SimonHeggie/HandOff)
 - [Full offline HTML manual](https://github.com/SimonHeggie/HandOff/blob/main/handoff/manual/MANUAL.html)
 
