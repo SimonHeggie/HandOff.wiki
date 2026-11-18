@@ -24,6 +24,9 @@ Start with **[Getting started](Getting-started)**, or choose a chapter below.
 
 - [Layer-tag reference](Layer-tag-reference)
 - [Blend-mode reference](Blend-mode-reference)
+- [OCA controls](OCA-controls)
+- [OCA vector artwork](OCA-vector-artwork)
+- [OCA authoring](OCA-authoring)
 
 ## Downloads and support
 
