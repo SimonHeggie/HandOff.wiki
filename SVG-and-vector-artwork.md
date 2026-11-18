@@ -2,179 +2,124 @@
 
 > Synced from the [HandOff offline manual](https://github.com/SimonHeggie/HandOff/blob/main/handoff/manual/vectors.html). Keep edits in the source manual; this wiki copy is generated automatically.
 
+Choose a chapter[Your first export](https://github.com/SimonHeggie/HandOff/wiki/Getting-started)[Choose a format](https://github.com/SimonHeggie/HandOff/wiki/Choose-a-format)[Collections and layers](https://github.com/SimonHeggie/HandOff/wiki/Collection-hierarchy)[Export directives](https://github.com/SimonHeggie/HandOff/wiki/Group-and-export-directives)[Layer blend modes](https://github.com/SimonHeggie/HandOff/wiki/EXR-suffixes-and-blending)[Animation (.OCA)](https://github.com/SimonHeggie/HandOff/wiki/OCA-export)[Vector artwork (.SVG)](https://github.com/SimonHeggie/HandOff/wiki/SVG-and-vector-artwork)[Deliver fonts](https://github.com/SimonHeggie/HandOff/wiki/Fonts)[Retry and troubleshooting](https://github.com/SimonHeggie/HandOff/wiki/Recovery-and-troubleshooting)[PSD/PSB colour and precision](https://github.com/SimonHeggie/HandOff/wiki/PSD-and-PSB-colour)[Naming compatibility](https://github.com/SimonHeggie/HandOff/wiki/Tag-compatibility)[Spine naming reference](https://github.com/SimonHeggie/HandOff/wiki/Spine-directives)[Photoshop Generator names](https://github.com/SimonHeggie/HandOff/wiki/Photoshop-Generator)[OpenEXR channels](https://github.com/SimonHeggie/HandOff/wiki/OpenEXR-channels)[Sources and credits](https://github.com/SimonHeggie/HandOff/wiki/Sources-and-credits)
 <a id="vectors"></a>
 
-## SVG vector artwork
+## Keep supported artwork editable
 
-Select **SVG / Vector Auto** in Additional Outputs. HandOff writes one layered SVG document using the File Output input order and its existing Collection grouping rules. PNG artwork is embedded when a source cannot be converted to editable vectors.
+1. Use an **orthographic camera** and enable **Film Transparent**.
+2. Connect the relevant Render Layers Image output to the File Output node. Compositor processing can require rendered pixels.
+3. Add **.SVG**. Leave **Rasterise Vector Artwork** and Flatten Image off for editable content.
+4. Render, open the SVG, and inspect a path or text object in your editor.
 
-<a id="vector-formats"></a>
+**Expected result:** supported GP strokes, 2D Curves and Text remain editable. Incompatible content uses raster fallback where supported. A successfully written SVG is not proof of an exact visual match.
 
-### Vector selection and PNG fallback
+![Actual Hatshepsut shine artwork shown as an editable SVG source and a PNG preview rendered from that SVG.](https://raw.githubusercontent.com/SimonHeggie/HandOff/main/handoff/manual/images/vector-raster.png)
 
-HandOff detects Grease Pencil, Blender Curve and Blender Text objects from the connected Render Layers Image output. Enable **Rasterise Vector Artwork** when a raster result is required. PSD and PSB consume the same prepared geometry as native shape, stroke, gradient and supported single-line type layers. OCA can publish individual compositor GP inputs as SVG vector layers, with optional rendered PNG alternatives. See the OCA vector artwork guide in the text manual. Unsupported PSD sources retain their complete rendered pixels with a conversion log explanation.
+The same exported shine asset, shown as vector source and a raster preview. This PNG was rendered from the SVG; it is not evidence of an exact match to Blender’s render.
 
 <a id="vector-camera"></a>
 
-### Camera setup
+## When to use rendered pixels
 
-SVG vector extraction requires an orthographic render camera and Film Transparent. The exporter uses render-camera coordinates and output resolution for paths, handles and text transforms.
+Choose **Rasterise Vector Artwork** when the exact Blender render matters more than editable paths. Lighting, complex materials, masks and compositor effects may need pixels. Compare gradients, transparency and blends in the receiving editor.
 
-<a id="vector-compatible"></a>
+<a id="vector-instances"></a>
 
-### Supported vector geometry
+## Edit shared artwork once
 
-Grease Pencil polygon and Bézier strokes retain supported fill, outline and compound hole information. Native Blender 2D Curve objects with closed Bézier or polygon splines export as editable SVG paths. Their fill rule, flat material colours and curve handles are preserved.
-
-Each supported Grease Pencil object becomes a named editable SVG group. Supported Noise, Thickness, Opacity, Tint, Subdivide, Smooth, Mirror, Offset, Dash, Outline, Length and Simplify modifiers use Blender's evaluated geometry at the current frame. Their results are editable paths; Render-only modifiers use a private evaluation copy; original objects and modifier flags are untouched. Source geometry and scalar modifier settings are retained as reference metadata. Blender modifier stacks cannot execute in SVG or Photoshop. See the modifier editing guide below.
-
-Supported open polygon and cubic Bézier pressure strokes retain their centreline and width values as a live Inkscape PowerStroke effect. Other SVG readers display a sampled filled outline. Width interpolation and the portable outline approximate Blender's brush geometry, with a conversion warning. Closed pressure contours, sharp polygon joints and unsupported combinations retain PNG fallback. The existing evaluated Outline fallback remains available for other supported smooth strokes.
-
-Objects with multiple GP drawing layers are supported and retain their layer names, order and opacity. A newly added layer may have Lights enabled even when another layer is unlit. For flat vector output, disable Use Lights on the GP object, or disable Lights on every relevant drawing layer. Varying per-point opacity on an open, unfilled stroke becomes an editable SVG opacity gradient when the path progresses monotonically along an axis. Each point retains an opacity stop. This approximates brush interpolation; loops, reversing paths and filled combinations keep PNG fallback. PowerStroke width handles and gradient opacity stops are independent controls.
-
-GP layer blends apply automatically as editable SVG groups, retaining drawing order, opacity and Collection folders. Multiply and Hard Light use their standard SVG modes; Add uses Screen, Subtract uses Difference and Divide uses Color Dodge as the closest supported equivalents. Each blended object produces an approximation warning in the conversion log. Blender's GP transparency calculations and nonlinear view transforms can produce a different appearance. Blending stays inside the isolated GP object. Masks and lighting keep their existing fallback. Use F12 to replace older retained sources that baked these objects to PNG. Rasterise Vector Artwork remains available when rendered appearance is required.
-
-<a id="vector-modifiers"></a>
-
-### Modifier editing guide
-
-Objects sharing one Grease Pencil datablock use SVG clones when their evaluated paths and paint can share an affine transform. In Inkscape, select a clone and use **Edit > Clone > Select Original** to edit the shared artwork. **Unlink Clone** makes one instance independent. Ordinary Blender duplicates with separate datablocks remain independent. Instances with different materials, incompatible evaluated geometry, pressure effects or unsupported stroke transforms remain editable independent vectors. Collection and object highlight colours are retained. This does not create Photoshop Smart Objects.
-
-Noise, Smooth, Subdivide, Simplify, Mirror, Offset, Dash, Outline and Length retain Blender's evaluated paths, including render-only effects. A modifier may change Bézier geometry to polygon paths. The result stays vector. Source paths and parameters remain reference metadata; PSD also stores original paths in its Paths resources. Inkscape Roughen, smoothing, Mirror Symmetry, Offset, Simplify, clones and object transforms are possible manual alternatives. They are not identical cross-application versions of Blender algorithms.
-
-Uniform Thickness is an editable stroke width. Supported varying widths retain a live SVG PowerStroke and portable outline; PSD uses an editable filled outline plus saved centreline. Opacity and Tint remain editable paint where representable. Blender Dash patterns become explicit vector dash paths and dot circles. Neither format can execute Blender's full modifier stack; complex masks, lighting and materials can still require pixels.
+Supported Blender objects sharing a GP datablock can become linked SVG clones. In Inkscape, use **Edit > Clone > Select Original**, then edit the shared source. **Unlink Clone** makes one copy independent. Incompatible geometry, styling or transforms can require separate vectors instead.
 
 <a id="vector-text"></a>
 
-### Editable text
+## Keep text editable
 
-Use an Emission shader connected to Material Output → Surface for predictable flat text colour; Strength 1 is a useful starting point. Constant colour inputs, including RGB nodes, are supported. For ordinary Principled materials, enable **Use Flat Text Colour** in the SVG or PSD destination to export constant Base Color and Alpha as editable text. This omits lighting and surface effects from SVG without changing the Blender material. Textures and procedural colours still require PNG.
+Use a constant Emission material for predictable flat colour. **Use Flat Text Colour** can export a constant Principled Base Color/Alpha without lighting. Textures and procedural colour may require pixels. Deliver required fonts using [FONTS](https://github.com/SimonHeggie/HandOff/wiki/Fonts).
 
-Text remains visible in the normal Blender render; live text is created during SVG conversion. Unsupported text objects fall back independently, so their supported GP neighbours remain editable.
+<a id="psd-vector-source"></a>
 
-Blender Text objects export as live SVG `<text>` and `<tspan>` elements. HandOff carries the text content, referenced font family, size, horizontal alignment, basic vertical alignment, line breaks, spacing, colour, bold, italic, underline and small-caps formatting. Original Blender spacing and font metadata are retained as SVG attributes where a direct SVG equivalent is only approximate.
+## When the destination is PSD/PSB
 
-SVG retains the original font family reference and editable text. It does not embed font files or provide font-delivery controls. Install the referenced fonts using your normal document workflow. Blender's built-in Bfont retains the Bfont family and Regular face; HandOff does not substitute Noto Sans or another system font. Exact text layout can still vary between applications.
+The writer tries supported native shapes, gradients and text before fallback. For incompatible artwork it can retain rendered pixels with an editable SVG source in the adjacent `.assets` folder. Keep that folder beside the document. Photoshop and PhotoCraft editing/save compatibility must be checked separately.
 
-**Fonts / Text Assets** is an independent output type. It detects fonts used by Text objects across project scenes, including hidden and off-camera text, independently of linked image sockets. Multiple font destinations can be enabled. Referenced and packed font files are copied exactly; built-in Bfont is recovered from Blender's own embedded PostScript `.pfb` resource. The verified built-in face also includes an OpenType/CFF `.otf` companion with identical cubic outlines and advance widths, for modern text readers that reject Type 1. Use the OTF companion in Inkscape; the original PFB is retained. The font manifest identifies both files. A font that cannot be recovered is reported as unavailable rather than replaced.
+<a id="vector-modifiers"></a>
+Modifiers, pressure strokes and GP layer blends
 
-A new Fonts destination defaults to the current user's font directory: `~/.local/share/fonts` on Linux (or `$XDG_DATA_HOME/fonts`), `~/Library/Fonts` on macOS, or the per-user Microsoft Windows Fonts directory. These avoid the administrator access normally needed for system-wide font folders. Change Directory to a company or game asset folder as required; existing configured paths are preserved.
+Supported modifiers produce editable evaluated paths, not a live Blender modifier stack. Supported varying-width strokes can use Inkscape PowerStroke plus a portable outline. Other readers may show the outline only. Complex pressure, opacity, brush or lighting combinations can require raster fallback.
 
-The optional **Find Missing Font Files** and **Font Search Folder** fields belong to the Fonts output. They search for the actual missing font, with no unrelated-family fallback. Deliveries contain a `.fonts.json` manifest and an adjacent `<name>.fonts` subfolder, with font files, hashes and text-object references. Source fonts and project files are never removed. Fonts outputs can be added to a retained job using **Retry Conversion (No Render)**. A fresh F12 export is needed to replace an older cached SVG that referenced a substitute font.
+GP layer blends and nonlinear colour transforms can differ between Blender and SVG readers. Approximation warnings belong in the conversion log. Use the rendered representation when the difference matters.
 
-<a id="vector-fallback"></a>
+<a id="source-identity"></a>
+SVG names, source IDs and scripting fields
 
-### PNG fallback conditions
-
-HandOff retains the raster render for unsupported artwork, including mixed 3D geometry, compositor effects, non-orthographic cameras, modified or extruded curves, NURBS splines, text on a path, bevelled text and unsupported text box layouts. The Blender terminal reports each fallback reason.
-
-Unsupported Grease Pencil objects use isolated PNG fallbacks alongside supported vectors. Lit materials, masks, complex variable-width strokes and varying point opacity can require raster output. Consecutive raster objects may share one image while preserving their position in the drawing order. One unsupported GP object does not rasterise its vector neighbours. Mixed 3D sources and cross-object holdouts retain the complete source render.
-
-Object fallbacks are rendered after the main render from a temporary scene snapshot. The original project is never saved by this process. Rasterise Vector Artwork continues to use the complete cached source image.
-
-GP object scaling, layer tint, layer thickness and authored opacity are preserved. Flat paint colours follow the scene view settings when Save as Render is enabled. Translucent paint and blending can look different under nonlinear view transforms such as Filmic because SVG editors composite in their own colour pipeline.
-
-GP, background tiles and text retain their authored Collection folders. Separated segments of a Collection are combined when their complete artwork footprints do not overlap intervening artwork. Overlapping or unmeasured segments retain their paint order. Raster fallback images live directly in the authored folder rather than a synthetic fallback folder.
-
-Cancelling removes only this operation's owned cache and tracked temporary nodes. A recovered project removes marked temporary output nodes on load. Scene snapshots remain in the private job cache until conversion is complete, then owned completed snapshots are removed. Project files and source fonts are never delivered as font assets.
-
-<a id="vector-retry"></a>
-
-### Rendering and retry
-
-GP containers use Blender object names, and their paths use GP layer names. Single-layer objects without layer blending omit the redundant inner layer folder while retaining layer opacity and metadata. Blended layers and objects with several GP layers retain their separate layer folders.
-
-Supported vector geometry is read from the Blender scene. **Retry Conversion (No Render)** reuses a completed hybrid GP source, keeping its vector and raster objects from the same retained render together. Use F12 to refresh its source geometry, modifiers, colours or object fallback pixels. An incomplete object fallback cache requires a new F12 render.
+Visible labels keep authored names. Unique element IDs and inert `data-asset-*` attributes retain source identity where possible. Third-party editors may remove metadata, and automatic round-trip importing is not implemented. SVG event fields such as onclick are scripting hooks; HandOff does not fill them with action scripts.
 
 <a id="conversion-policy"></a>
+Detailed writer capability reference
 
-## Conversion policy and capability table
+**Written** describes implementation, not universal visual equivalence or validated editing in every application. **Limited** requires the feature-specific conditions below. Format support and reader validation remain separate facts in the shared `compatibility/vector_features.csv` registry. Do not treat the preferred representation as an automatic conversion guarantee.
 
-Prefer faithful native paths, fills, gradients, masks, effects and Type layers before Smart Objects. Preserve shared identity, authored hierarchy and colour precision. Use the smallest safe fallback boundary. Rendered artwork with its SVG source is preferable to an empty or unverified substitute.
-
-This table is generated from the same `compatibility/vector_features.csv` read by the exporter. A preferred format representation is not a claim of writer implementation or target-editor validation. Application validation is recorded separately from the common PSD writer. Existing working native conversions are retained.
-
-**Automatic SVG sources:** when native PSD conversion cannot represent vector artwork, the exporter writes a compact SVG beside the document and links it as a Smart Object with visible preview pixels. Shared GP gradient artwork can stay together as one linked layer with its SVG clones. Compatible neighbours remain native. There is no editor selector or SVG-link toggle. Keep the PSD beside its `.assets` folder when moving or sharing it. If linking fails, visible pixels and the editable source are retained with a notice. Rasterise Vector Artwork and Flatten Image continue to request raster output. Photoshop and PhotoCraft edit/save validation remains unverified; file parsing alone is insufficient.
-
-For the gradient subset, generic SVG validation compares the generated preview against CairoSVG. This does not verify Photoshop gradient rendering or all SVG readers.
-
-### Names and source identity
-
-SVG labels retain authored names. Element IDs describe their object and paint role, with a short uniqueness suffix. Inert `data-asset-*` attributes and a versioned source index retain object, datablock and scene UUIDs, original names and View Layer context. Linked instances share a data UUID but keep separate object UUIDs. Save the Blender project after the first publication to retain its new UUID properties. This prepares for a future importer; round-trip importing is not implemented and third-party editors may strip metadata.
-
-SVG event fields such as `onclick` are standard scripting hooks. Exports leave them empty and do not add scripts. They are not needed for layer identity or clone linkage.
-
-| Source feature | Preferred SVG | Preferred PSD/PSB | Fallback | Format SVG / PSD | App support Photoshop / PhotoCraft | SVG / PSD writer | Reader validation | Photoshop / PhotoCraft validation | Inkscape / generic SVG validation | Implementation limits |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Simple Bézier path | Native path | Native shape layer | Raster + SVG source | supported / supported | supported / unverified | implemented / implemented | passed | unverified / unverified | passed / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Open or closed paths | Native paths | Native shape paths | Preserve source | supported / supported | supported / unverified | implemented / implemented | passed | unverified / unverified | passed / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Fill and stroke on same geometry | One path with fill and stroke | One native shape with fill and stroke | Split only for incompatible styling | supported / supported | supported / unverified | implemented / limited | passed | unverified / unverified | passed / unverified | Current PSD writer separates fill and stroke paints. A single native fill/stroke shape remains to implement and validate. |
-| Compound fills and holes | Compound path with fill rule | Compound vector mask with path operations | Raster if negative space cannot be reproduced | supported / supported | supported / unverified | implemented / implemented | passed | unverified / unverified | passed / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Different internal contour styles | Logical group with necessary paths | Multiple native shapes inside authored group | Smart Object or raster | supported / supported | supported / unverified | implemented / implemented | passed | unverified / unverified | passed / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Solid fill | Native fill | Native shape fill | Raster | supported / supported | supported / unverified | implemented / implemented | passed | unverified / unverified | passed / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Linear gradient | Native linearGradient | Native shape gradient fill | Gradient Overlay with vector mask | supported / supported | supported / unverified | implemented / limited | passed | unverified / unverified | passed / passed_subset | Native descriptor subset prototype: RGB linear interpolation, axis-aligned linear/circular radial; automatic publishing gated pending editor validation. |
-| Radial gradient | Native radialGradient | Native radial gradient fill | Gradient Overlay with vector mask | supported / supported | supported / unverified | implemented / limited | passed | unverified / unverified | passed / passed_subset | Native descriptor subset prototype: RGB linear interpolation, axis-aligned linear/circular radial; automatic publishing gated pending editor validation. |
-| Angle gradient | Compatible SVG representation | Native Photoshop angle gradient | Validate conversion | conditional / supported | supported / unverified | not_implemented / not_implemented | unverified | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Reflected gradient | Compatible SVG representation | Native reflected gradient | Validate conversion | supported / supported | supported / unverified | not_implemented / not_implemented | unverified | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Diamond gradient | Faithful SVG approximation | Native Photoshop diamond gradient | Smart Object or raster | conditional / supported | supported / unverified | not_implemented / not_implemented | unverified | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Multiple gradient stops | Native stops | Native gradient stops | Preserve stops and ordering | supported / supported | supported / unverified | implemented / limited | passed | unverified / unverified | passed / passed_subset | Native descriptor subset prototype: RGB linear interpolation, axis-aligned linear/circular radial; automatic publishing gated pending editor validation. |
-| Gradient transparency | Stop opacity | Native gradient opacity stops | Gradient Overlay or mask | supported / supported | supported / unverified | implemented / limited | passed | unverified / unverified | passed / passed_subset | Native descriptor subset prototype: RGB linear interpolation, axis-aligned linear/circular radial; automatic publishing gated pending editor validation. |
-| Gradient-filled stroke | Gradient stroke | Native gradient stroke if writer supports it | Stroke Layer Style with gradient | supported / supported | supported / unverified | not_implemented / not_implemented | unverified | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Gradient clipped to shape | Native path fill | Gradient Fill with vector mask | Gradient Overlay | supported / supported | supported / unverified | implemented / not_implemented | unverified | unverified / unverified | passed / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Gradient Overlay effect | SVG gradient/filter equivalent | Native Gradient Overlay Layer Style | Smart Object | supported / supported | supported / unverified | not_implemented / not_implemented | unverified | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Multiple overlapping gradients | Native gradients/groups | Minimal fills/masks/overlays | Smart Object | supported / supported | supported / unverified | limited / limited | unverified | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Gradient transforms | Native gradientTransform | Map coordinates to Photoshop gradient settings | Smart Object if mapping is not faithful | supported / supported | supported / unverified | implemented / not_implemented | unverified | unverified / unverified | passed / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Repeating or reflecting gradients | Native spreadMethod | Native only for exact repeat/reflection | Smart Object | supported / supported | supported / unverified | not_implemented / not_implemented | unverified | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Gradient colour interpolation | Preserve interpolation rules | Supported Photoshop interpolation | Smart Object or raster | supported / supported | supported / unverified | limited / limited | unverified | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| SVG mesh gradient | Compatible editable mesh gradient | No guaranteed native equivalent | Smart Object or raster | conditional / no_native_equivalent | conditional / unverified | not_implemented / not_implemented | unverified | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Pattern fill | Native pattern | Native Pattern Fill | Smart Object | supported / supported | supported / unverified | not_implemented / not_implemented | unverified | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Uniform stroke width | Native stroke | Native shape stroke | Raster | supported / supported | supported / unverified | implemented / implemented | passed | unverified / unverified | passed / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Variable-width stroke | Verified PowerStroke | Native width profile only if supported | Smart Object or Bézier outline plus source | supported / conditional | conditional / unverified | limited / limited | unverified | unverified / unverified | passed / unverified | PSD exports fitted editable outlines with preserved centrelines; no native editable width-profile claim. SVG PowerStroke requires a compatible Inkscape reader. |
-| Per-point stroke opacity | Faithful gradient/mask | Faithful native gradient/mask approximation | Smart Object or raster plus source | supported / supported | supported / unverified | limited / limited | unverified | unverified / unverified | passed / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Per-point stroke colour | Gradient or segmented path | Native gradient/stroke construction | Smart Object or raster | supported / supported | supported / unverified | not_implemented / not_implemented | unverified | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Separate fill and stroke opacity | fill-opacity/stroke-opacity | Independent paint/effect settings | Split only when required | supported / supported | supported / unverified | implemented / implemented | passed | unverified / unverified | passed / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Vector clipping | clipPath | Vector mask | Raster if unsupported | supported / supported | supported / unverified | not_implemented / not_implemented | unverified | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Soft alpha masking | SVG mask | Layer mask | Raster if unsupported | supported / supported | supported / unverified | not_implemented / not_implemented | unverified | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Nested masks | Native SVG structure | Masks/clipping groups | Raster smallest affected subtree | supported / supported | supported / unverified | not_implemented / not_implemented | unverified | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Drop shadow | SVG filter | Drop Shadow Layer Style | Raster | supported / supported | supported / unverified | not_implemented / not_implemented | unverified | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Inner shadow | SVG filter | Inner Shadow Layer Style | Raster | supported / supported | supported / unverified | not_implemented / not_implemented | unverified | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Inner/outer glow | SVG filter | Native Layer Style | Raster | supported / supported | supported / unverified | not_implemented / not_implemented | unverified | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Stroke effects | SVG stroke/filter | Stroke Layer Style | Raster | supported / supported | supported / unverified | not_implemented / not_implemented | unverified | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Bevel and emboss | SVG approximation/filter | Bevel and Emboss Layer Style | Raster | supported / supported | supported / unverified | not_implemented / not_implemented | unverified | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Colour overlay | Native fill/filter | Color Overlay Layer Style | Raster | supported / supported | supported / unverified | not_implemented / not_implemented | unverified | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Pattern overlay | SVG pattern | Pattern Overlay Layer Style | Raster | supported / supported | supported / unverified | not_implemented / not_implemented | unverified | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Complex SVG filters | Native filter | Layer Styles only when faithful | Smart Object or raster | supported / no_native_equivalent | conditional / unverified | not_implemented / not_implemented | unverified | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Inkscape Live Path Effects | Live effect and display geometry | Equivalent shape operation if available | Smart Object or raster | conditional / no_native_equivalent | conditional / unverified | limited / limited | unverified | unverified / unverified | passed / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Simple linked SVG clones | Native defs/use references | Validated shared embedded Smart Object | Native copies only by explicit policy | supported / no_native_equivalent | supported / unverified | implemented / not_implemented | unverified | unverified / unverified | passed / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Complex linked SVG clones | Native linked references | Validated shared embedded Smart Object | Raster instances plus SVG and relationship metadata | supported / no_native_equivalent | supported / unverified | limited / not_implemented | unverified | unverified / unverified | passed / unverified | Affine-compatible GP geometry and paint share references; unsupported per-instance changes remain independent vectors with source identity. |
-| Independent duplicated shapes | Native shapes | Native shape copies | Smart Object | supported / supported | supported / unverified | implemented / implemented | passed | unverified / unverified | passed / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| External linked assets | Preserve references or embed | Linked Smart Object when requested | Embedded source | supported / supported | supported / unverified | not_implemented / implemented | passed | unverified / unverified | unverified / unverified | Automatic relative SVG source links for unsupported native PSD content, with cached visible previews. Same records for all editors. Reader tests passed; application editing validation remains unverified. |
-| Editable text | Native text/tspan | Native Photoshop Type layer | Outlines/Smart Object/raster | supported / supported | supported / unverified | limited / limited | unverified | unverified / unverified | passed / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Text along path | textPath | Validated type-on-path writer | Outlines or Smart Object | supported / supported | supported / unverified | not_implemented / not_implemented | unverified | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Text with custom effects | SVG text/effects | Type plus native Layer Styles | Smart Object | supported / supported | supported / unverified | not_implemented / not_implemented | unverified | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Text requiring unavailable fonts | Font references | Type metadata where possible | Outlined/raster copy and font manifest | supported / supported | supported / unverified | limited / limited | unverified | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| 2D Blender curves | Native SVG paths | Native shape layers | Raster | supported / supported | supported / unverified | implemented / implemented | passed | unverified / unverified | passed / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Grease Pencil flat fills | Native paths | Native shapes | Raster | supported / supported | supported / unverified | implemented / implemented | passed | unverified / unverified | passed / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Grease Pencil lighting | Original vector plus requested flat approximation | Native shapes/effects only when faithful | Rendered artwork | conditional / supported | supported / unverified | not_implemented / not_implemented | unverified | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Evaluated curve modifiers | Editable evaluated Bézier paths | Native shapes when faithful | Smart Object or raster | supported / supported | supported / unverified | limited / limited | unverified | unverified / unverified | passed / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Linked GP object instances | Native SVG clones | Verified shared Smart Objects | Explicit native copies/raster plus source relationships | supported / no_native_equivalent | supported / unverified | implemented / not_implemented | unverified | unverified / unverified | passed / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Raster image | Embedded image | Native pixel layer | Preserve alpha/profile | supported / supported | supported / unverified | implemented / implemented | passed | unverified / unverified | passed / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Mixed vector/raster artwork | Hybrid SVG | Hybrid PSD | Raster incompatible components only | supported / supported | supported / unverified | implemented / implemented | passed | unverified / unverified | passed / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Multiply blend | Native blend | Native Multiply | Validate compositing | supported / supported | supported / unverified | implemented / implemented | passed | unverified / unverified | passed / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Screen blend | Native blend | Native Screen | Validate compositing | supported / supported | supported / unverified | implemented / implemented | passed | unverified / unverified | passed / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Add / Linear Dodge | Exact SVG compositing only when verified | Native Linear Dodge (Add) | Exact raster; Screen only as labelled approximation | conditional / supported | supported / unverified | limited / implemented | passed | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Other blend modes | Supported SVG/CSS blend | Native PSD blend | Raster affected subtree if necessary | supported / supported | supported / unverified | limited / implemented | passed | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Animated transform | SVG animation/companion JSON | Validated native animation only | Companion animation data | supported / supported | supported / unverified | not_implemented / not_implemented | unverified | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Animated geometry | SVG animation/source sequences | Validated native animation only | Image sequence + animation data | supported / supported | supported / unverified | not_implemented / not_implemented | unverified | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Bones/IK/FK/weights | Companion skeletal data | Companion skeletal data | Retain original source | conditional / no_native_equivalent | conditional / unverified | not_implemented / not_implemented | unverified | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-| Unsupported vector feature | Source plus compatible display | Validated Smart Object | Raster with editable SVG source | supported / supported | supported / unverified | not_implemented / not_implemented | unverified | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
-
-<a id="oca-artwork"></a>
-
-## OCA artwork
-
-OCA supports individual GP SVG cels and native rendered PNG alternatives. Rasterise Vector Layers selects the rendered representation without duplicating the visible artwork.
-
-[Vector assets and metadata convention](https://github.com/SimonHeggie/HandOff/wiki/OCA-export#oca-vectors) | [Seven OCA controls and positioning](https://github.com/SimonHeggie/HandOff/wiki/OCA-export#oca-controls)
-
-Defaults from the shared OCA policy: Ignore hidden layers: Off, Ignore background layer: On, Trim whitespace: On, Write Spine JSON: On, Write template image: Off, Scale (%): 100.0, Padding (px): 1
+| Source feature | SVG writer | PSD/PSB writer | Limits |
+| --- | --- | --- | --- |
+| Simple Bézier path | Written | Written | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Open or closed paths | Written | Written | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Fill and stroke on same geometry | Written | Limited | Current PSD writer separates fill and stroke paints. A single native fill/stroke shape remains to implement and validate. |
+| Compound fills and holes | Written | Written | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Different internal contour styles | Written | Written | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Solid fill | Written | Written | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Linear gradient | Written | Limited | Native descriptor subset prototype: RGB linear interpolation, axis-aligned linear/circular radial; automatic publishing gated pending editor validation. |
+| Radial gradient | Written | Limited | Native descriptor subset prototype: RGB linear interpolation, axis-aligned linear/circular radial; automatic publishing gated pending editor validation. |
+| Angle gradient | not_implemented | not_implemented | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Reflected gradient | not_implemented | not_implemented | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Diamond gradient | not_implemented | not_implemented | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Multiple gradient stops | Written | Limited | Native descriptor subset prototype: RGB linear interpolation, axis-aligned linear/circular radial; automatic publishing gated pending editor validation. |
+| Gradient transparency | Written | Limited | Native descriptor subset prototype: RGB linear interpolation, axis-aligned linear/circular radial; automatic publishing gated pending editor validation. |
+| Gradient-filled stroke | not_implemented | not_implemented | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Gradient clipped to shape | Written | not_implemented | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Gradient Overlay effect | not_implemented | not_implemented | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Multiple overlapping gradients | Limited | Limited | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Gradient transforms | Written | not_implemented | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Repeating or reflecting gradients | not_implemented | not_implemented | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Gradient colour interpolation | Limited | Limited | Support describes this exporter; format capability is not writer or target-editor validation. |
+| SVG mesh gradient | not_implemented | not_implemented | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Pattern fill | not_implemented | not_implemented | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Uniform stroke width | Written | Written | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Variable-width stroke | Limited | Limited | PSD exports fitted editable outlines with preserved centrelines; no native editable width-profile claim. SVG PowerStroke requires a compatible Inkscape reader. |
+| Per-point stroke opacity | Limited | Limited | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Per-point stroke colour | not_implemented | not_implemented | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Separate fill and stroke opacity | Written | Written | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Vector clipping | not_implemented | not_implemented | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Soft alpha masking | not_implemented | not_implemented | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Nested masks | not_implemented | not_implemented | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Drop shadow | not_implemented | not_implemented | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Inner shadow | not_implemented | not_implemented | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Inner/outer glow | not_implemented | not_implemented | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Stroke effects | not_implemented | not_implemented | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Bevel and emboss | not_implemented | not_implemented | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Colour overlay | not_implemented | not_implemented | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Pattern overlay | not_implemented | not_implemented | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Complex SVG filters | not_implemented | not_implemented | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Inkscape Live Path Effects | Limited | Limited | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Simple linked SVG clones | Written | not_implemented | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Complex linked SVG clones | Limited | not_implemented | Affine-compatible GP geometry and paint share references; unsupported per-instance changes remain independent vectors with source identity. |
+| Independent duplicated shapes | Written | Written | Support describes this exporter; format capability is not writer or target-editor validation. |
+| External linked assets | not_implemented | Written | Automatic relative SVG source links for unsupported native PSD content, with cached visible previews. Same records for all editors. Reader tests passed; application editing validation remains unverified. |
+| Editable text | Limited | Limited | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Text along path | not_implemented | not_implemented | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Text with custom effects | not_implemented | not_implemented | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Text requiring unavailable fonts | Limited | Limited | Support describes this exporter; format capability is not writer or target-editor validation. |
+| 2D Blender curves | Written | Written | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Grease Pencil flat fills | Written | Written | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Grease Pencil lighting | not_implemented | not_implemented | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Evaluated curve modifiers | Limited | Limited | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Linked GP object instances | Written | not_implemented | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Raster image | Written | Written | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Mixed vector/raster artwork | Written | Written | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Multiply blend | Written | Written | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Screen blend | Written | Written | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Add / Linear Dodge | Limited | Written | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Other blend modes | Limited | Written | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Animated transform | not_implemented | not_implemented | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Animated geometry | not_implemented | not_implemented | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Bones/IK/FK/weights | not_implemented | not_implemented | Support describes this exporter; format capability is not writer or target-editor validation. |
+| Unsupported vector feature | not_implemented | not_implemented | Support describes this exporter; format capability is not writer or target-editor validation. |

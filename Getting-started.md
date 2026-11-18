@@ -2,34 +2,39 @@
 
 > Synced from the [HandOff offline manual](https://github.com/SimonHeggie/HandOff/blob/main/handoff/manual/MANUAL.html). Keep edits in the source manual; this wiki copy is generated automatically.
 
-<a id="start"></a>
+Choose a chapter[Your first export](https://github.com/SimonHeggie/HandOff/wiki/Getting-started)[Choose a format](https://github.com/SimonHeggie/HandOff/wiki/Choose-a-format)[Collections and layers](https://github.com/SimonHeggie/HandOff/wiki/Collection-hierarchy)[Export directives](https://github.com/SimonHeggie/HandOff/wiki/Group-and-export-directives)[Layer blend modes](https://github.com/SimonHeggie/HandOff/wiki/EXR-suffixes-and-blending)[Animation (.OCA)](https://github.com/SimonHeggie/HandOff/wiki/OCA-export)[Vector artwork (.SVG)](https://github.com/SimonHeggie/HandOff/wiki/SVG-and-vector-artwork)[Deliver fonts](https://github.com/SimonHeggie/HandOff/wiki/Fonts)[Retry and troubleshooting](https://github.com/SimonHeggie/HandOff/wiki/Recovery-and-troubleshooting)[PSD/PSB colour and precision](https://github.com/SimonHeggie/HandOff/wiki/PSD-and-PSB-colour)[Naming compatibility](https://github.com/SimonHeggie/HandOff/wiki/Tag-compatibility)[Spine naming reference](https://github.com/SimonHeggie/HandOff/wiki/Spine-directives)[Photoshop Generator names](https://github.com/SimonHeggie/HandOff/wiki/Photoshop-Generator)[OpenEXR channels](https://github.com/SimonHeggie/HandOff/wiki/OpenEXR-channels)[Sources and credits](https://github.com/SimonHeggie/HandOff/wiki/Sources-and-credits)
+<a id="first-export"></a>
 
-## Getting started
+## Make one layered file first
 
-HandOff uses Blender's compositor File Output inputs to build layered artwork. Socket order determines the output stack.
+HandOff turns the image inputs on a Blender **File Output** node into deliverables such as a layered PSD, SVG or OCA animation.
 
-Designed by Simon Heggie.
+**Goal:** render once and find a layered document in your chosen folder.
 
-Set the destination format in Additional Outputs. Use **Tag Compatibility** to select No Conversion, Spine, Photoshop Generator or OCA / Krita. Use **Check Export Status** to inspect the source Collection mapping and export hierarchy.
+1. **Install and enable HandOff.** Use the complete installable ZIP in Blender Preferences, not GitHub’s source ZIP. Restart Blender after an upgrade.
+2. **Open the Compositor.** Connect the artwork images you want to a File Output node. A Render Layers node supplies each source image.
+3. **Select that File Output node.** Open its Node sidebar and expand **HandOff - Additional Exports**.
+4. **Add one destination.** Press **+**, select **.PSD**, and choose its **Directory**. Enable **Use Groups** to retain Collection folders. Leave **Flatten Image** off for separate layers.
+5. **Check the result before rendering.** Open **Additional Output Paths** and use **Check Export Status** to review the path and layer grouping.
+6. **Render an image (F12).** Wait for conversion to finish, then open the PSD from the displayed path.
 
-For layered OCA animation, enable an **.OCA** destination and use Blender's **Render Animation**. The rendered animation range is published as standard OCA frame sequences with relative image assets. Keep the OCA file beside its image folder. Frame Step becomes exposure holds; Render Image publishes a still. Other document formats continue to publish the final rendered frame.
+**Expected result:** a PSD containing the connected artwork. The native File Output continues writing its own configured files.
 
-Use **Retry Export (No Render)** to reconvert compatible cached pixels after changes to names, Collection tags and supported output settings.
+![Hatshepsut artwork flowing through compositor inputs to PSD, SVG and OCA deliverables.](https://raw.githubusercontent.com/SimonHeggie/HandOff/main/handoff/manual/images/export-workflow.png)
 
-The [Tag compatibility](https://github.com/SimonHeggie/HandOff/wiki/Tag-compatibility) reference compares shared functions across ecosystems. Open the relevant topic for syntax, scope and limitations.
+Workflow diagram using an actual Hatshepsut export. It is not a Blender UI screenshot.
 
-<a id="cache"></a>
+<a id="next-step"></a>
 
-## Retained jobs
+## Choose your next task
 
-**Clear Cache** removes older retained jobs while preserving the selected Job Folder. Enable **Clear all** to include the selected job. Active jobs are protected. Finished deliverables outside HandOff's cache directory are unaffected.
+- [Put layers into useful folders.](https://github.com/SimonHeggie/HandOff/wiki/Collection-hierarchy)
+- [Choose a different deliverable.](https://github.com/SimonHeggie/HandOff/wiki/Choose-a-format)
+- [Export an animation.](https://github.com/SimonHeggie/HandOff/wiki/OCA-export)
+- [Fix a failed export or retry cached pixels.](https://github.com/SimonHeggie/HandOff/wiki/Recovery-and-troubleshooting)
 
-<a id="oca-artwork"></a>
+What can stay at its default?
 
-## OCA artwork
+Leave **Tag Compatibility** on **No Conversion** unless another tool requires specific naming. You do not need Spine tags, Photoshop Generator expressions or XML knowledge for a first export.
 
-OCA supports individual GP SVG cels and native rendered PNG alternatives. Rasterise Vector Layers selects the rendered representation without duplicating the visible artwork.
-
-[Vector assets and metadata convention](https://github.com/SimonHeggie/HandOff/wiki/OCA-export#oca-vectors) | [Seven OCA controls and positioning](https://github.com/SimonHeggie/HandOff/wiki/OCA-export#oca-controls)
-
-Defaults from the shared OCA policy: Ignore hidden layers: Off, Ignore background layer: On, Trim whitespace: On, Write Spine JSON: On, Write template image: Off, Scale (%): 100.0, Padding (px): 1
+**Completion Chime Volume** is optional. Zero disables sound loading. Detailed diagnostics stay folded away until needed.

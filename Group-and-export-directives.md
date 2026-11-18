@@ -2,6 +2,7 @@
 
 > Synced from the [HandOff offline manual](https://github.com/SimonHeggie/HandOff/blob/main/handoff/manual/tags-operations.html). Keep edits in the source manual; this wiki copy is generated automatically.
 
+Choose a chapter[Your first export](https://github.com/SimonHeggie/HandOff/wiki/Getting-started)[Choose a format](https://github.com/SimonHeggie/HandOff/wiki/Choose-a-format)[Collections and layers](https://github.com/SimonHeggie/HandOff/wiki/Collection-hierarchy)[Export directives](https://github.com/SimonHeggie/HandOff/wiki/Group-and-export-directives)[Layer blend modes](https://github.com/SimonHeggie/HandOff/wiki/EXR-suffixes-and-blending)[Animation (.OCA)](https://github.com/SimonHeggie/HandOff/wiki/OCA-export)[Vector artwork (.SVG)](https://github.com/SimonHeggie/HandOff/wiki/SVG-and-vector-artwork)[Deliver fonts](https://github.com/SimonHeggie/HandOff/wiki/Fonts)[Retry and troubleshooting](https://github.com/SimonHeggie/HandOff/wiki/Recovery-and-troubleshooting)[PSD/PSB colour and precision](https://github.com/SimonHeggie/HandOff/wiki/PSD-and-PSB-colour)[Naming compatibility](https://github.com/SimonHeggie/HandOff/wiki/Tag-compatibility)[Spine naming reference](https://github.com/SimonHeggie/HandOff/wiki/Spine-directives)[Photoshop Generator names](https://github.com/SimonHeggie/HandOff/wiki/Photoshop-Generator)[OpenEXR channels](https://github.com/SimonHeggie/HandOff/wiki/OpenEXR-channels)[Sources and credits](https://github.com/SimonHeggie/HandOff/wiki/Sources-and-credits)
 <a id="operations"></a>
 
 ## Group and export directives
@@ -28,11 +29,11 @@ Do not use `.merge` and `.ungroup` together on the same Collection. A merge appl
 
 Do not include a layer or group in the target export. Scope: layer,group.
 
-| Destination | Support | Actual tag / syntax | Emission template | Representation | Notes |
-| --- | --- | --- | --- | --- | --- |
-| **Spine** | native | `[ignore]` | `[ignore]` | layer-name | Spine import ignores target and descendants. |
-| **Photoshop Generator** | none | - | - | none | Generator has no standalone ignore directive. An ordinary layer name without asset filename will not itself trigger an asset. |
-| **OCA / Krita** | native | `_ignore_` | `_ignore_` | Krita layer-name / OCA writer | Krita exporter excludes the layer; native OCA writer omits it. |
+| Destination | Support | Actual tag / syntax | Notes |
+| --- | --- | --- | --- |
+| **Spine** | native | `[ignore]` | Spine import ignores target and descendants. |
+| **Photoshop Generator** | none | - | Generator has no standalone ignore directive. An ordinary layer name without asset filename will not itself trigger an asset. |
+| **OCA / Krita** | native | `_ignore_` | Krita exporter excludes the layer; native OCA writer omits it. |
 
 **Blender authoring:** `.ignore`
 
@@ -44,11 +45,11 @@ Do not include a layer or group in the target export. Scope: layer,group.
 
 Keep for the artist but mark non-rendering/non-exporting downstream. Scope: layer,group.
 
-| Destination | Support | Actual tag / syntax | Emission template | Representation | Notes |
-| --- | --- | --- | --- | --- | --- |
-| **Spine** | approximation | `[ignore]` | `[ignore]` | layer-name + metadata | Spine has no reference tag; [ignore] stops importer from creating an attachment. |
-| **Photoshop Generator** | none | - | - | none | No Generator reference directive; keep a normal hidden layer without a Generator filename. |
-| **OCA / Krita** | native | `_reference_` | `_reference_` | Krita layer-name / OCA JSON | Krita OCA exporter marks a reference; native OCA layer.reference=true. |
+| Destination | Support | Actual tag / syntax | Notes |
+| --- | --- | --- | --- |
+| **Spine** | approximation | `[ignore]` | Spine has no reference tag; [ignore] stops importer from creating an attachment. |
+| **Photoshop Generator** | none | - | No Generator reference directive; keep a normal hidden layer without a Generator filename. |
+| **OCA / Krita** | native | `_reference_` | Krita OCA exporter marks a reference; native OCA layer.reference=true. |
 
 **Blender authoring:** `.ref`
 
@@ -60,11 +61,11 @@ Keep for the artist but mark non-rendering/non-exporting downstream. Scope: laye
 
 HandOff rasterizes a tagged Blender Collection into one PSD/OCA pixel layer. Its name comes from the group, with .merge removed. Multiple child render layers are composited in their stack order. Scope: group,layer.
 
-| Destination | Support | Actual tag / syntax | Emission template | Representation | Notes |
-| --- | --- | --- | --- | --- | --- |
-| **Spine** | partial | `[merge]` | `[merge]` | group-name | Spine [merge] asks its importer to flatten an existing PSD group. HandOff .merge is applied during PSD creation, resulting in one paint layer. |
-| **Photoshop Generator** | approximation | - | - | group asset filename | Generator flattens a group only into a generated asset file; it does not change the PSD layer hierarchy. |
-| **OCA / Krita** | native | `_merge_` | `_merge_` | Krita layer-name / OCA preprocessing | Krita OCA export can flatten tagged groups. HandOff writes already merged pixels in native OCA. |
+| Destination | Support | Actual tag / syntax | Notes |
+| --- | --- | --- | --- |
+| **Spine** | partial | `[merge]` | Spine [merge] asks its importer to flatten an existing PSD group. HandOff .merge is applied during PSD creation, resulting in one paint layer. |
+| **Photoshop Generator** | approximation | - | Generator flattens a group only into a generated asset file; it does not change the PSD layer hierarchy. |
+| **OCA / Krita** | native | `_merge_` | Krita OCA export can flatten tagged groups. HandOff writes already merged pixels in native OCA. |
 
 **Blender authoring:** `.merge`
 
@@ -76,11 +77,11 @@ HandOff rasterizes a tagged Blender Collection into one PSD/OCA pixel layer. Its
 
 Keep authored parent/child grouping. Scope: group.
 
-| Destination | Support | Actual tag / syntax | Emission template | Representation | Notes |
-| --- | --- | --- | --- | --- | --- |
-| **Spine** | metadata | - | - | PSD hierarchy | Spine [folder] controls the attachment output directory. PSD groups retain their own hierarchy. |
-| **Photoshop Generator** | metadata | - | - | PSD hierarchy | Generator can use any group for compositing but does not use arbitrary folder names as paths. |
-| **OCA / Krita** | metadata | - | - | OCA JSON | Native OCA expresses groups structurally; no naming tag required. |
+| Destination | Support | Notes |
+| --- | --- | --- |
+| **Spine** | metadata | Spine [folder] controls the attachment output directory. PSD groups retain their own hierarchy. |
+| **Photoshop Generator** | metadata | Generator can use any group for compositing but does not use arbitrary folder names as paths. |
+| **OCA / Krita** | metadata | Native OCA expresses groups structurally; no naming tag required. |
 
 **Blender authoring:** `.ungroup`
 
@@ -92,11 +93,11 @@ Keep authored parent/child grouping. Scope: group.
 
 Preserve artwork but open it hidden. Scope: layer,group.
 
-| Destination | Support | Actual tag / syntax | Emission template | Representation | Notes |
-| --- | --- | --- | --- | --- | --- |
-| **Spine** | metadata | - | - | PSD metadata | Spine can optionally ignore hidden layers on import. |
-| **Photoshop Generator** | metadata | - | - | PSD metadata | Photoshop Generator follows the normal layer visibility settings when producing assets. |
-| **OCA / Krita** | metadata | - | - | OCA JSON | No OCA name tag needed. |
+| Destination | Support | Notes |
+| --- | --- | --- |
+| **Spine** | metadata | Spine can optionally ignore hidden layers on import. |
+| **Photoshop Generator** | metadata | Photoshop Generator follows the normal layer visibility settings when producing assets. |
+| **OCA / Krita** | metadata | No OCA name tag needed. |
 
 **Blender authoring:** `.hidden`
 
@@ -106,11 +107,11 @@ Preserve artwork but open it hidden. Scope: layer,group.
 
 Place extracted image assets within a directory structure. Scope: layer,group.
 
-| Destination | Support | Actual tag / syntax | Emission template | Representation | Notes |
-| --- | --- | --- | --- | --- | --- |
-| **Spine** | native | `[folder]` | `[folder:{name}]` | layer/group-name | Spine attachment output paths and hierarchy. |
-| **Photoshop Generator** | partial | `icons/Icon.png` | - | generated asset filename | Generator creates subfolder paths only as part of an asset filename. |
-| **OCA / Krita** | metadata | - | - | OCA JSON / folder structure | Folder structure from group and layer metadata; not a name directive. |
+| Destination | Support | Actual tag / syntax | Notes |
+| --- | --- | --- | --- |
+| **Spine** | native | `[folder]` | Spine attachment output paths and hierarchy. |
+| **Photoshop Generator** | partial | `icons/Icon.png` | Generator creates subfolder paths only as part of an asset filename. |
+| **OCA / Krita** | metadata | - | Folder structure from group and layer metadata; not a name directive. |
 
 **Blender authoring:** `.folder`
 

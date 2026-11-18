@@ -2,52 +2,51 @@
 
 > Synced from the [HandOff offline manual](https://github.com/SimonHeggie/HandOff/blob/main/handoff/manual/oca.html). Keep edits in the source manual; this wiki copy is generated automatically.
 
+Choose a chapter[Your first export](https://github.com/SimonHeggie/HandOff/wiki/Getting-started)[Choose a format](https://github.com/SimonHeggie/HandOff/wiki/Choose-a-format)[Collections and layers](https://github.com/SimonHeggie/HandOff/wiki/Collection-hierarchy)[Export directives](https://github.com/SimonHeggie/HandOff/wiki/Group-and-export-directives)[Layer blend modes](https://github.com/SimonHeggie/HandOff/wiki/EXR-suffixes-and-blending)[Animation (.OCA)](https://github.com/SimonHeggie/HandOff/wiki/OCA-export)[Vector artwork (.SVG)](https://github.com/SimonHeggie/HandOff/wiki/SVG-and-vector-artwork)[Deliver fonts](https://github.com/SimonHeggie/HandOff/wiki/Fonts)[Retry and troubleshooting](https://github.com/SimonHeggie/HandOff/wiki/Recovery-and-troubleshooting)[PSD/PSB colour and precision](https://github.com/SimonHeggie/HandOff/wiki/PSD-and-PSB-colour)[Naming compatibility](https://github.com/SimonHeggie/HandOff/wiki/Tag-compatibility)[Spine naming reference](https://github.com/SimonHeggie/HandOff/wiki/Spine-directives)[Photoshop Generator names](https://github.com/SimonHeggie/HandOff/wiki/Photoshop-Generator)[OpenEXR channels](https://github.com/SimonHeggie/HandOff/wiki/OpenEXR-channels)[Sources and credits](https://github.com/SimonHeggie/HandOff/wiki/Sources-and-credits)
+<a id="oca-export"></a>
+
+## Export the rendered frame range
+
+**Goal:** one OCA project with ordered layers and a sequence of frame assets.
+
+1. Add an **.OCA** destination and choose its Directory.
+2. Enable **Use Groups** when you need Collection folders. Leave Flatten Image off for separate layers.
+3. Set Blender’s animation start, end and frame rate.
+4. Use **Render Animation** (Ctrl+F12). Render Image (F12) exports the current still instead.
+5. Move or share the **whole project**, including all referenced assets, then import its OCA document in the receiving application.
+
+**Expected result:** each published artwork layer has frames in the rendered range. Other destinations publish the final rendered frame; they do not become animation exporters simply because OCA is enabled.
+
+![Three real rendered frames with changing artwork and an OCA timeline.](https://raw.githubusercontent.com/SimonHeggie/HandOff/main/handoff/manual/images/animation-frames.png)
+
+A small Blender render/export fixture demonstrates frame order. The artwork can move while each frame keeps its own image bounds.
+
+<a id="oca-trimming"></a>
+
+## Trim whitespace without moving the artwork
+
+**Trim Whitespace** removes pixels outside occupied alpha bounds. The OCA frame stores its centre in document coordinates, so a smaller image stays in the correct place. RGB hidden under zero alpha does not define the occupied area. **Save as Render** controls colour handling, not cropping.
+
+![An actual ForeArm_R export in its full canvas and the same occupied rectangle with smaller bounds.](https://raw.githubusercontent.com/SimonHeggie/HandOff/main/handoff/manual/images/alpha-trimming.png)
+
+Bounds diagram derived from the exported ForeArm_R alpha channel. Dimensions shown here describe this example, not every scene.
+
 <a id="oca-controls"></a>
 
-## OCA controls
+## Controls in this installed build
 
-| Control | Default |
-| --- | --- |
-| Ignore hidden layers | Off |
-| Ignore background layer | On |
-| Trim whitespace | On |
-| Write Spine JSON | Off |
-| Write template image | Off |
-| Scale (%) | 100.0 |
-| Padding (px) | 1 |
+This package has **Trim Whitespace**, the shared destination controls and rendered frame sequences. It does not expose the extended seven-control OCA panel or OCA SVG/clone/nested-document authoring. GitHub’s newer source contains additional controls despite using the same version number; follow documentation for the code you installed.
 
-Trim uses nonzero alpha bounds, then scales and adds symmetric transparent padding. Frame centres retain their exact scaled position. Scale above 100% uses ordinary raster resampling, not AI enhancement; SVG remains scalable vector artwork. Blank frames use the standard OCA blank convention. Retry applies current options to all captured frames without rendering.
+Do not look for a Scale, Padding or Write Spine JSON checkbox in this build. They are not hidden behind Tag Compatibility.
 
-Background detection requires an explicit source View Layer custom property `handoff_oca_background=True`. Names and bottommost placement are never used.
+<a id="oca-project"></a>
 
-<a id="oca-vectors"></a>
+## Keep asset links intact
 
-## GP SVG artwork and PNG alternatives
+A legacy layout places `Character.oca` beside an asset directory named `Character/`. Builds offering project-directory output can use `Character.oca/Character.oca`. The OCA document’s relative file paths determine where its assets belong. Neither layout requires ZIP packaging.
 
-Supported direct GP compositor inputs publish individual SVG vector layers. Unsupported artwork and compositor processing retain native rendered pixels. Rasterise Vector Layers selects rendered paint layers. With Keep Alternative Artwork off, each logical layer delivers only its selected PNG/EXR or SVG representation. Enable Keep Alternative Artwork explicitly to retain the unselected editable SVG or rendered PNG too; it never adds a second visible layer.
+Timing, precision and disabled renders
 
-Only explicitly retained alternative assets live under _raster/ or _vectors/. Their references use custom HandOff data inside the standard frame meta object; OCA has no native alternative-attachment selector. SVG and PNG use the same processed rectangle and centre. Write Spine JSON is optional and off by default: its non-OCA files live in _companions/ and any required additional previews are confined to _companions/images/. Write template image uses temporary previews without adding duplicate OCA assets. Disable both companion controls and Keep Alternative Artwork for a clean OCA-only project. Existing explicitly saved settings are preserved. For floating-point sources, these PNGs are 16-bit display previews while ordinary EXR cels preserve HDR precision.
+Frame Step becomes exposure duration. Each frame can have different bounds. 8/16-bit PNG and 32-bit floating-point EXR follow the selected depth; verify high precision in your reader. A disabled source uses a compatible previous render when available, otherwise a hidden placeholder. Missing pixels cannot be recovered by changing an export checkbox.
 
-If a direct GP-only source renders empty in the multi-view cache but succeeds alone, an initial export can recover pixels using its captured native Blender source. Retry never performs that render. Existing layer-order numbering is removed from asset filenames; frame numbers and collision-safe suffixes remain.
-
-<a id="oca-authoring"></a>
-
-## OCA references and authoring
-
-In View Layer Properties, open **HandOff — OCA Authoring**. These controls apply to OCA exports. Existing Blender material/drawing transparency remains baked into the artwork; Export Opacity and Frame Opacity are additional OCA opacity.
-
-| Control/workflow | Behaviour |
-| --- | --- |
-| Linked Grease Pencil duplicates | Place linked copies of one GP datablock in separate View Layers and connect their Image outputs. HandOff emits OCA clone references only after verifying shared identity, matching evaluated styling/geometry and a constant translation with matching crop. Independent copies and unsupported rotations remain independent SVG artwork. |
-| Keep Independent | Disable automatic OCA clone conversion for this input. |
-| Source View Layer | Explicitly reference one uniquely connected source View Layer. Missing, ambiguous and cyclic references fail validation. No matching by similar artwork names. |
-| Reference Offset / Time Offset | Translate references in document pixels (X right, Y down). Positive time offsets delay the referenced artwork. These are standard OCA positions/offsets, not pivot, rotation or scale animation. |
-| Nested OCA Document | Publish an ocalayer. The referenced document graph, artwork and metadata are copied into the project. Source Layer ID optionally selects one layer. Export Scale applies consistently; nested assets retain their own cropping/padding. |
-| Export Opacity / Frame Opacity | Independent layer opacity and animatable exposure opacity. Retry reevaluates current authoring values against the existing render cache. |
-| Inherit Alpha / OCA Blend | Write the standard OCA clipping/blend properties. From Source retains existing suffix/group rules. Explicit OCA overrides affect this destination only. Target-editor blend definitions can differ, particularly Soft Light. |
-| OCA Background | Independent document RGBA colour. Alpha zero keeps the document transparent. |
-| Collection Properties → HandOff — OCA Group | Set group opacity, alpha inheritance, blend or isolation. Opacity/clipping forces isolated composition where required. Collection hierarchy and colour labels are preserved. |
-
-Templates understand clone/nested references, group isolation and alpha inheritance. An unsupported template blend or SVG without a rendered companion is reported rather than replaced by a blank image. The native OCA artwork is retained.
-
-The Bluik Plus development integration has been tested with actual SVG/GP frames, cropped images, shared-data edits, time offsets and reopening. Its 3D preview still approximates isolated overlapping-group opacity and paint blending, and retains Inherit Alpha as metadata without native plane clipping. Legacy pivot prototypes remain separate from OCA 1.3.
+[Retry Export (No Render)](https://github.com/SimonHeggie/HandOff/wiki/Recovery-and-troubleshooting) can apply supported current settings to retained frames. A new source render is still needed when the artwork itself changed.
