@@ -8,6 +8,8 @@
 
 HandOff uses Blender's compositor File Output inputs to build layered artwork. Socket order determines the output stack.
 
+Designed by Simon Heggie.
+
 Set the destination format in Additional Outputs. Use **Tag Compatibility** to select No Conversion, Spine, Photoshop Generator or OCA / Krita. Use **Check Export Status** to inspect the source Collection mapping and export hierarchy.
 
 For layered OCA animation, enable an **.OCA** destination and use Blender's **Render Animation**. The rendered animation range is published as standard OCA frame sequences with relative image assets. Keep the OCA file beside its image folder. Frame Step becomes exposure holds; Render Image publishes a still. Other document formats continue to publish the final rendered frame.
