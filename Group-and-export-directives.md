@@ -1,4 +1,4 @@
-# Group and export directives
+# Export directives
 
 > Synced from the [HandOff offline manual](https://github.com/SimonHeggie/HandOff/blob/main/handoff/manual/tags-operations.html). Keep edits in the source manual; this wiki copy is generated automatically.
 

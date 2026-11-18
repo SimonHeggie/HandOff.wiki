@@ -1,4 +1,4 @@
-# SVG / Vector Artwork
+# Vector artwork (.SVG)
 
 > Synced from the [HandOff offline manual](https://github.com/SimonHeggie/HandOff/blob/main/handoff/manual/vectors.html). Keep edits in the source manual; this wiki copy is generated automatically.
 

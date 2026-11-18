@@ -1,17 +1,17 @@
 **[HandOff Manual](Home)**
 
-- [Getting started](Getting-started)
-- [Collection hierarchy](Collection-hierarchy)
-- [PSD / PSB colour](PSD-and-PSB-colour)
-- [SVG / Vector Artwork](SVG-and-vector-artwork)
-- [Tag compatibility](Tag-compatibility)
-- [Group and export directives](Group-and-export-directives)
-- [Spine directives](Spine-directives)
-- [Photoshop Generator](Photoshop-Generator)
-- [EXR-style suffixes and blending](EXR-suffixes-and-blending)
+- [Your first export](Getting-started)
+- [Collections and layers](Collection-hierarchy)
+- [Export directives](Group-and-export-directives)
+- [Layer blend modes](EXR-suffixes-and-blending)
+- [Animation (.OCA)](OCA-export)
+- [Vector artwork (.SVG)](SVG-and-vector-artwork)
+- [PSD/PSB colour and precision](PSD-and-PSB-colour)
+- [Naming compatibility](Tag-compatibility)
+- [Spine naming reference](Spine-directives)
+- [Photoshop Generator names](Photoshop-Generator)
 - [OpenEXR channels](OpenEXR-channels)
 - [Sources and credits](Sources-and-credits)
-- [OCA export](OCA-export)
 
 **References**
 

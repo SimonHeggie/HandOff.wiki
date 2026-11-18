@@ -1,4 +1,4 @@
-# EXR-style suffixes and blending
+# Layer blend modes
 
 > Synced from the [HandOff offline manual](https://github.com/SimonHeggie/HandOff/blob/main/handoff/manual/exr-suffixes.html). Keep edits in the source manual; this wiki copy is generated automatically.
 

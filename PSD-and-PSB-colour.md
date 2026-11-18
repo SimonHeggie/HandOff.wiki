@@ -1,4 +1,4 @@
-# PSD / PSB colour
+# PSD/PSB colour and precision
 
 > Synced from the [HandOff offline manual](https://github.com/SimonHeggie/HandOff/blob/main/handoff/manual/psd.html). Keep edits in the source manual; this wiki copy is generated automatically.
 

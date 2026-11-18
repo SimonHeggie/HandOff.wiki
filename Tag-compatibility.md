@@ -1,4 +1,4 @@
-# Tag compatibility
+# Naming compatibility
 
 > Synced from the [HandOff offline manual](https://github.com/SimonHeggie/HandOff/blob/main/handoff/manual/tags.html). Keep edits in the source manual; this wiki copy is generated automatically.
 
