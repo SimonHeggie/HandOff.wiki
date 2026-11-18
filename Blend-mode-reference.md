@@ -1,5 +1,3 @@
-> Synced from [the source reference](https://github.com/SimonHeggie/HandOff/blob/main/handoff/manual/BLEND_MODES.md).
-
 # HandOff - Blend Mode Compatibility
 
 Reference for blend-mode compatibility across common artwork formats. It includes modes HandOff does not write; use the main Layer blend modes chapter for this build’s actual writer support.

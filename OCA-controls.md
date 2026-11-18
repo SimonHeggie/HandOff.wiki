@@ -1,5 +1,3 @@
-> Synced from [the source reference](https://github.com/SimonHeggie/HandOff/blob/main/handoff/manual/OCA_CONTROLS.md).
-
 # OCA destination controls
 
 Read [Animation (.OCA)](https://github.com/SimonHeggie/HandOff/wiki/OCA-export#oca-controls) for the controls and limitations in this build.

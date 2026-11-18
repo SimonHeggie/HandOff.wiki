@@ -1,5 +1,3 @@
-> Synced from [the source reference](https://github.com/SimonHeggie/HandOff/blob/main/handoff/manual/LAYER_TAGS.md).
-
 # HandOff - Layer Tag Compatibility
 
 Reference for layer tags and their destination mappings.

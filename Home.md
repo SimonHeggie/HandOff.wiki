@@ -2,7 +2,7 @@
 
 **Hit render, go home.**
 
-This wiki is a browsable copy of the [HandOff user manual](https://github.com/SimonHeggie/HandOff/tree/main/handoff/manual), reproduced from the source in the repository. It documents the currently implemented compositor-based layered artwork exporter, not proposed future features.
+Documentation for exporting layered artwork, vectors, animation and other assets from Blender.
 
 Start with **[Getting started](Getting-started)**, or choose a chapter below.
 
@@ -38,5 +38,3 @@ Start with **[Getting started](Getting-started)**, or choose a chapter below.
 - [Historical release notes](https://github.com/SimonHeggie/HandOff/blob/main/docs/HISTORICAL_GITHUB_RELEASE_NOTES.md)
 - [Repository and project overview](https://github.com/SimonHeggie/HandOff)
 - [Full offline HTML manual](https://github.com/SimonHeggie/HandOff/blob/main/handoff/manual/MANUAL.html)
-
-The HTML manual and wiki use the same underlying documentation. The wiki is a **mirror**, not an additional source of truth.
