@@ -12,7 +12,7 @@ Select **SVG / Vector Auto** in Additional Outputs. HandOff writes one layered S
 
 ### Vector selection and PNG fallback
 
-HandOff detects Grease Pencil, Blender Curve and Blender Text objects from the connected Render Layers Image output. Enable **Rasterise Vector Artwork** when a raster result is required. PSD and PSB consume the same prepared geometry as native shape, stroke, gradient and supported single-line type layers. OCA retains its raster artwork. Unsupported PSD sources retain their complete rendered pixels with a conversion log explanation.
+HandOff detects Grease Pencil, Blender Curve and Blender Text objects from the connected Render Layers Image output. Enable **Rasterise Vector Artwork** when a raster result is required. PSD and PSB consume the same prepared geometry as native shape, stroke, gradient and supported single-line type layers. OCA can publish individual compositor GP inputs as SVG vector layers, with optional rendered PNG alternatives. See the OCA vector artwork guide in the text manual. Unsupported PSD sources retain their complete rendered pixels with a conversion log explanation.
 
 <a id="vector-camera"></a>
 
@@ -56,7 +56,7 @@ Blender Text objects export as live SVG `<text>` and `<tspan>` elements. HandOff
 
 SVG retains the original font family reference and editable text. It does not embed font files or provide font-delivery controls. Install the referenced fonts using your normal document workflow. Blender's built-in Bfont retains the Bfont family and Regular face; HandOff does not substitute Noto Sans or another system font. Exact text layout can still vary between applications.
 
-**Fonts / Text Assets** is an independent output type. It detects fonts used by Text objects across project scenes, including hidden and off-camera text, independently of linked image sockets. Multiple font destinations can be enabled. Referenced and packed font files are copied exactly; built-in Bfont is recovered from Blender's own embedded PostScript `.pfb` resource. The optional OpenType/CFF `.otf` companion can be delivered only when the separately verified `Bfont-Regular.otf` asset is present. **The v0.7.51 Alpha 1 installation archive does not include that optional asset.** The original PostScript `.pfb` is retained when Blender's built-in font can be recovered, and the font manifest lists only the files actually delivered. A font that cannot be recovered is reported as unavailable rather than replaced.
+**Fonts / Text Assets** is an independent output type. It detects fonts used by Text objects across project scenes, including hidden and off-camera text, independently of linked image sockets. Multiple font destinations can be enabled. Referenced and packed font files are copied exactly; built-in Bfont is recovered from Blender's own embedded PostScript `.pfb` resource. The verified built-in face also includes an OpenType/CFF `.otf` companion with identical cubic outlines and advance widths, for modern text readers that reject Type 1. Use the OTF companion in Inkscape; the original PFB is retained. The font manifest identifies both files. A font that cannot be recovered is reported as unavailable rather than replaced.
 
 A new Fonts destination defaults to the current user's font directory: `~/.local/share/fonts` on Linux (or `$XDG_DATA_HOME/fonts`), `~/Library/Fonts` on macOS, or the per-user Microsoft Windows Fonts directory. These avoid the administrator access normally needed for system-wide font folders. Change Directory to a company or game asset folder as required; existing configured paths are preserved.
 
@@ -67,8 +67,6 @@ The optional **Find Missing Font Files** and **Font Search Folder** fields belon
 ### PNG fallback conditions
 
 HandOff retains the raster render for unsupported artwork, including mixed 3D geometry, compositor effects, non-orthographic cameras, modified or extruded curves, NURBS splines, text on a path, bevelled text and unsupported text box layouts. The Blender terminal reports each fallback reason.
-
-**Trim Whitespace** is enabled by default for embedded PNG fallbacks. It removes all-zero RGBA margins and adjusts each SVG image's X/Y position and dimensions, leaving the document viewBox and editable vector paths unchanged. Hidden RGB under alpha-zero pixels is retained. Disable the option to embed original full-canvas PNG images.
 
 Unsupported Grease Pencil objects use isolated PNG fallbacks alongside supported vectors. Lit materials, masks, complex variable-width strokes and varying point opacity can require raster output. Consecutive raster objects may share one image while preserving their position in the drawing order. One unsupported GP object does not rasterise its vector neighbours. Mixed 3D sources and cross-object holdouts retain the complete source render.
 
@@ -170,3 +168,13 @@ SVG event fields such as `onclick` are standard scripting hooks. Exports leave t
 | Animated geometry | SVG animation/source sequences | Validated native animation only | Image sequence + animation data | supported / supported | supported / unverified | not_implemented / not_implemented | unverified | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
 | Bones/IK/FK/weights | Companion skeletal data | Companion skeletal data | Retain original source | conditional / no_native_equivalent | conditional / unverified | not_implemented / not_implemented | unverified | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
 | Unsupported vector feature | Source plus compatible display | Validated Smart Object | Raster with editable SVG source | supported / supported | supported / unverified | not_implemented / not_implemented | unverified | unverified / unverified | unverified / unverified | Support describes this exporter; format capability is not writer or target-editor validation. |
+
+<a id="oca-artwork"></a>
+
+## OCA artwork
+
+OCA supports individual GP SVG cels and native rendered PNG alternatives. Rasterise Vector Layers selects the rendered representation without duplicating the visible artwork.
+
+[Vector assets and metadata convention](https://github.com/SimonHeggie/HandOff/wiki/OCA-export#oca-vectors) | [Seven OCA controls and positioning](https://github.com/SimonHeggie/HandOff/wiki/OCA-export#oca-controls)
+
+Defaults from the shared OCA policy: Ignore hidden layers: Off, Ignore background layer: On, Trim whitespace: On, Write Spine JSON: On, Write template image: Off, Scale (%): 100.0, Padding (px): 1
