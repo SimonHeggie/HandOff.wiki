@@ -1,5 +1,3 @@
-# HandOff - Blend Mode Compatibility
-
 Reference for blend-mode compatibility across common artwork formats. It includes modes HandOff does not write; use the main Layer blend modes chapter for this build’s actual writer support.
 
 OCA adopts **Krita** blend-mode semantics as its reference. Similar names in Photoshop do not always mean identical mathematics, colour spaces, or alpha treatment.
