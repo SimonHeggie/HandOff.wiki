@@ -1,12 +1,14 @@
+# Collections and layers
+
 <a id="collection-groups"></a>
 
 ## Collections become document folders
 
 File Output inputs select the artwork and its stack order. Source Collections supply folder names and colour labels. HandOff traces the connected source; renaming a socket alone does not change which Blender objects it renders.
 
-![Hatshepsut artwork pieces alongside their Collection-derived folders and paint layers.](https://raw.githubusercontent.com/SimonHeggie/HandOff/main/handoff/manual/images/collection-layers.png)
+![Hatshepsut artwork pieces alongside their Collection-derived folders and paint layers.](https://raw.githubusercontent.com/wiki/SimonHeggie/HandOff/images/collection-layers.png)
 
-Actual Hatshepsut assets, arranged to show the difference between a folder and a paint layer.
+*Actual Hatshepsut assets, arranged to show the difference between a folder and a paint layer.*
 
 1. Organise the source objects into Collections.
 2. Connect each desired artwork image to the File Output node.
@@ -15,9 +17,12 @@ Actual Hatshepsut assets, arranged to show the difference between a folder and a
 
 **Expected result:** the exported document contains the retained Collection folders and their artwork. A group and its child paint layer may legitimately share a name.
 
-Repeated groups and ambiguous sources
+<details>
+<summary>Repeated groups and ambiguous sources</summary>
 
 Interleaved compositor inputs can split a Collection into separate group runs to retain paint order. HandOff uses a relevant child name when a repeated folder needs distinguishing. An input covering several Collections can remain at the root rather than being assigned by guesswork.
+
+</details>
 
 <a id="collection-colours"></a>
 

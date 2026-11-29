@@ -1,3 +1,5 @@
+# PSD/PSB colour and precision
+
 <a id="psd-color"></a>
 
 ## PSD and PSB colour handling

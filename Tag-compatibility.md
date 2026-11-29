@@ -1,3 +1,5 @@
+# Naming compatibility
+
 <a id="tags"></a>
 
 ## Tag compatibility across formats
@@ -40,7 +42,9 @@ Functions are ordered by shared workflow purpose. Cells show the authored syntax
 HandOff matches recognised tokens from its compatibility registry. Parameterised tokens contain a value field.
 
 <a id="token-index"></a>
-Exact recognised tokens
+
+<details>
+<summary>Exact recognised tokens</summary>
 
 | Authored token | Origin | Function | Scope |
 | --- | --- | --- | --- |
@@ -84,3 +88,5 @@ Exact recognised tokens
 | `[name:{value}]` | spine | [group-pattern](https://github.com/SimonHeggie/HandOff/wiki/Spine-directives#tag-group-pattern) | layer,group |
 | `[path:{value}]` | spine | [group-pattern](https://github.com/SimonHeggie/HandOff/wiki/Spine-directives#tag-group-pattern) | layer,group |
 | `[slot:{value}]` | spine | [group-pattern](https://github.com/SimonHeggie/HandOff/wiki/Spine-directives#tag-group-pattern) | layer,group |
+
+</details>

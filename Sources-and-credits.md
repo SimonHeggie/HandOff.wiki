@@ -1,3 +1,5 @@
+# Sources and credits
+
 <a id="credits"></a>
 
 ## Sources and credits
@@ -19,4 +21,4 @@
 
 ## Visual examples
 
-Hatshepsut project exports were supplied by Simon Heggie. Documentation diagrams use that actual artwork; the small animation example was rendered in Blender. Diagrams are labelled as diagrams. These illustrations do not change the artwork’s licence.
+Hatshepsut project exports were supplied by Simon Heggie. Documentation diagrams and the forearm animation example use that actual exported artwork. Diagrams are labelled as diagrams. These illustrations do not change the artwork’s licence.

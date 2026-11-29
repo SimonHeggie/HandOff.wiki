@@ -1,3 +1,5 @@
+# OpenEXR channels
+
 <a id="exr"></a>
 
 ## OpenEXR channels and passes

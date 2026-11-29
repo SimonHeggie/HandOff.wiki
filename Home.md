@@ -1,12 +1,39 @@
-**Hit render, go home.**
+# HandOff manual
 
-Documentation for exporting layered artwork, vectors, animation and other assets from Blender.
+Make one export first, then choose the chapter for your next task.
 
-Start with **[Your first export](Getting-started)**.
+## Start here
 
-## Downloads and support
+- [Your first export](Getting-started)
+- [Choose a format](Choose-a-format)
 
-- [Current HandOff releases](https://github.com/SimonHeggie/HandOff/releases)
-- [Historical release notes](https://github.com/SimonHeggie/HandOff/blob/main/docs/HISTORICAL_GITHUB_RELEASE_NOTES.md)
-- [Repository and project overview](https://github.com/SimonHeggie/HandOff)
-- [Full offline HTML manual](https://github.com/SimonHeggie/HandOff/blob/main/handoff/manual/MANUAL.html)
+## Organise artwork
+
+- [Collections and layers](Collection-hierarchy)
+- [Export directives](Group-and-export-directives)
+- [Layer blend modes](EXR-suffixes-and-blending)
+
+## Export and recover
+
+- [Animation (.OCA)](OCA-export)
+- [Vector artwork (.SVG)](SVG-and-vector-artwork)
+- [Deliver fonts](Font-delivery)
+- [Retry and troubleshooting](Retry-and-troubleshooting)
+
+## Advanced reference
+
+- [PSD/PSB colour and precision](PSD-and-PSB-colour)
+- [Naming compatibility](Tag-compatibility)
+- [Spine naming reference](Spine-directives)
+- [Photoshop Generator names](Photoshop-Generator)
+- [OpenEXR channels](OpenEXR-channels)
+- [Sources and credits](Sources-and-credits)
+
+## Downloads
+
+[Installable HandOff releases](https://github.com/SimonHeggie/HandOff/releases). Use the complete add-on ZIP; GitHub source archives do not install binary dependencies.
+
+**Development**
+
+- [Performance and limitations](https://github.com/SimonHeggie/HandOff/blob/main/docs/PERFORMANCE.md)
+- [Roadmap](https://github.com/SimonHeggie/HandOff/blob/main/docs/ROADMAP.md)

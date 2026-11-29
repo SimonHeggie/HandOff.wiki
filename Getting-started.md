@@ -1,3 +1,5 @@
+# Your first export
+
 <a id="first-export"></a>
 
 ## Make one layered file first
@@ -6,7 +8,7 @@ HandOff turns the image inputs on a Blender **File Output** node into deliverabl
 
 **Goal:** render once and find a layered document in your chosen folder.
 
-1. **Install and enable HandOff.** Use the complete installable ZIP in Blender Preferences, not GitHub’s source ZIP. Restart Blender after an upgrade.
+1. **Install:** Preferences → Add-ons → Install from Disk. Select `HandOff-v#.zip`. Enable HandOff.
 2. **Open the Compositor.** Connect the artwork images you want to a File Output node. A Render Layers node supplies each source image.
 3. **Select that File Output node.** Open its Node sidebar and expand **HandOff - Additional Exports**.
 4. **Add one destination.** Press **+**, select **.PSD**, and choose its **Directory**. Enable **Use Groups** to retain Collection folders. Leave **Flatten Image** off for separate layers.
@@ -15,9 +17,9 @@ HandOff turns the image inputs on a Blender **File Output** node into deliverabl
 
 **Expected result:** a PSD containing the connected artwork. The native File Output continues writing its own configured files.
 
-![Hatshepsut artwork flowing through compositor inputs to PSD, SVG and OCA deliverables.](https://raw.githubusercontent.com/SimonHeggie/HandOff/main/handoff/manual/images/export-workflow.png)
+![Hatshepsut artwork flowing through compositor inputs to PSD, SVG and OCA deliverables.](https://raw.githubusercontent.com/wiki/SimonHeggie/HandOff/images/export-workflow.png)
 
-Workflow diagram using an actual Hatshepsut export. It is not a Blender UI screenshot.
+*Workflow diagram using an actual Hatshepsut export. It is not a Blender UI screenshot.*
 
 <a id="next-step"></a>
 
@@ -26,10 +28,4 @@ Workflow diagram using an actual Hatshepsut export. It is not a Blender UI scree
 - [Put layers into useful folders.](https://github.com/SimonHeggie/HandOff/wiki/Collection-hierarchy)
 - [Choose a different deliverable.](https://github.com/SimonHeggie/HandOff/wiki/Choose-a-format)
 - [Export an animation.](https://github.com/SimonHeggie/HandOff/wiki/OCA-export)
-- [Fix a failed export or retry cached pixels.](https://github.com/SimonHeggie/HandOff/wiki/Recovery-and-troubleshooting)
-
-What can stay at its default?
-
-Leave **Tag Compatibility** on **No Conversion** unless another tool requires specific naming. You do not need Spine tags, Photoshop Generator expressions or XML knowledge for a first export.
-
-**Completion Chime Volume** is optional. Zero disables sound loading. Detailed diagnostics stay folded away until needed.
+- [Fix a failed export or retry cached pixels.](https://github.com/SimonHeggie/HandOff/wiki/Retry-and-troubleshooting)

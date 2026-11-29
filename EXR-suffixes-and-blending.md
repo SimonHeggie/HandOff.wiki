@@ -1,3 +1,5 @@
+# Layer blend modes
+
 <a id="suffixes"></a>
 
 ## Layer blend modes
@@ -54,7 +56,9 @@ The main table is read from HandOff’s actual writer mappings. The optional ref
 | Lighten | `lighten` | Lighten |
 
 <a id="blend-extended"></a>
-Additional blend modes (111)
+
+<details>
+<summary>Additional blend modes (111)</summary>
 
 | OCA | Krita | Photoshop |
 | --- | --- | --- |
@@ -169,3 +173,5 @@ Additional blend modes (111)
 | `soft_light_pegtop_delphi` | `soft_light_pegtop_delphi` | - |
 | `super_light` | `super_light` | - |
 | `tint` | `tint_ifs_illusions` | - |
+
+</details>

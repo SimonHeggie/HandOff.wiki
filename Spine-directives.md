@@ -1,3 +1,5 @@
+# Spine naming reference
+
 <a id="spine-tags"></a>
 
 ## Spine naming compatibility
@@ -169,3 +171,7 @@ Apply wildcard-based propagation to group child directives. Scope: group.
 | **Spine** | native | `[name:prefix*suffix]` | Suppress with [!name] / [!path] / [!bone] / [!slot]. |
 | **Photoshop Generator** | none | - | Do not attempt to transfer Spine wildcard patterns to Generator. |
 | **OCA / Krita** | none | - | No direct equivalent; preserve original expression and warn. |
+
+## Shared cut-out preparation
+
+See [Cut-out artwork and animation](https://github.com/SimonHeggie/HandOff/blob/main/handoff/manual/cutouts.html) for asset bounds, placement and frame reuse. These are shared workflow concepts, not a native Spine rig exporter.

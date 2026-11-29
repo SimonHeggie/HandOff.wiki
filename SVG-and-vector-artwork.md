@@ -1,3 +1,5 @@
+# Vector artwork (.SVG)
+
 <a id="vectors"></a>
 
 ## Keep supported artwork editable
@@ -9,9 +11,9 @@
 
 **Expected result:** supported GP strokes, 2D Curves and Text remain editable. Incompatible content uses raster fallback where supported. A successfully written SVG is not proof of an exact visual match.
 
-![Actual Hatshepsut shine artwork shown as an editable SVG source and a PNG preview rendered from that SVG.](https://raw.githubusercontent.com/SimonHeggie/HandOff/main/handoff/manual/images/vector-raster.png)
+![Actual Hatshepsut shine artwork shown as an editable SVG source and a PNG preview rendered from that SVG.](https://raw.githubusercontent.com/wiki/SimonHeggie/HandOff/images/vector-raster.png)
 
-The same exported shine asset, shown as vector source and a raster preview. This PNG was rendered from the SVG; it is not evidence of an exact match to Blender’s render.
+*The same exported shine asset, shown as vector source and a raster preview. This PNG was rendered from the SVG; it is not evidence of an exact match to Blender’s render.*
 
 <a id="vector-camera"></a>
 
@@ -29,7 +31,7 @@ Supported Blender objects sharing a GP datablock can become linked SVG clones. I
 
 ## Keep text editable
 
-Use a constant Emission material for predictable flat colour. **Use Flat Text Colour** can export a constant Principled Base Color/Alpha without lighting. Textures and procedural colour may require pixels. Deliver required fonts using [FONTS](https://github.com/SimonHeggie/HandOff/wiki/Fonts).
+Use a constant Emission material for predictable flat colour. **Use Flat Text Colour** can export a constant Principled Base Color/Alpha without lighting. Textures and procedural colour may require pixels. Deliver required fonts using [FONTS](https://github.com/SimonHeggie/HandOff/wiki/Font-delivery).
 
 <a id="psd-vector-source"></a>
 
@@ -38,19 +40,29 @@ Use a constant Emission material for predictable flat colour. **Use Flat Text Co
 The writer tries supported native shapes, gradients and text before fallback. For incompatible artwork it can retain rendered pixels with an editable SVG source in the adjacent `.assets` folder. Keep that folder beside the document. Photoshop and PhotoCraft editing/save compatibility must be checked separately.
 
 <a id="vector-modifiers"></a>
-Modifiers, pressure strokes and GP layer blends
+
+<details>
+<summary>Modifiers, pressure strokes and GP layer blends</summary>
 
 Supported modifiers produce editable evaluated paths, not a live Blender modifier stack. Supported varying-width strokes can use Inkscape PowerStroke plus a portable outline. Other readers may show the outline only. Complex pressure, opacity, brush or lighting combinations can require raster fallback.
 
 GP layer blends and nonlinear colour transforms can differ between Blender and SVG readers. Approximation warnings belong in the conversion log. Use the rendered representation when the difference matters.
 
+</details>
+
 <a id="source-identity"></a>
-SVG names, source IDs and scripting fields
+
+<details>
+<summary>SVG names, source IDs and scripting fields</summary>
 
 Visible labels keep authored names. Unique element IDs and inert `data-asset-*` attributes retain source identity where possible. Third-party editors may remove metadata, and automatic round-trip importing is not implemented. SVG event fields such as onclick are scripting hooks; HandOff does not fill them with action scripts.
 
+</details>
+
 <a id="conversion-policy"></a>
-Detailed writer capability reference
+
+<details>
+<summary>Detailed writer capability reference</summary>
 
 **Written** describes implementation, not universal visual equivalence or validated editing in every application. **Limited** requires the feature-specific conditions below. Format support and reader validation remain separate facts in the shared `compatibility/vector_features.csv` registry. Do not treat the preferred representation as an automatic conversion guarantee.
 
@@ -118,3 +130,5 @@ Detailed writer capability reference
 | Animated geometry | not_implemented | not_implemented | Support describes this exporter; format capability is not writer or target-editor validation. |
 | Bones/IK/FK/weights | not_implemented | not_implemented | Support describes this exporter; format capability is not writer or target-editor validation. |
 | Unsupported vector feature | not_implemented | not_implemented | Support describes this exporter; format capability is not writer or target-editor validation. |
+
+</details>

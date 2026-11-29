@@ -1,3 +1,5 @@
+# Photoshop Generator names
+
 <a id="generator"></a>
 
 ## Photoshop Generator names

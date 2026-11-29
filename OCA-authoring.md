@@ -1,3 +1,3 @@
-Read [Animation (.OCA)](https://github.com/SimonHeggie/HandOff/wiki/OCA-export#oca-controls) for the controls and limitations in this build.
+# OCA reference
 
-The canonical chapter is generated from actual source properties; saved settings may differ from defaults.
+See [Animation (.OCA)](https://github.com/SimonHeggie/HandOff/wiki/OCA-export#oca-controls) for the build-specific controls and limitations.
