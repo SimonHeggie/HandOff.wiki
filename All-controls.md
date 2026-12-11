@@ -1,5 +1,3 @@
-# All controls
-
 Every HandOff control, where to find it, and its default. Format chapters explain when to use each one.
 
 <a id="node"></a>

@@ -1,5 +1,3 @@
-# Layers, folders and order
-
 Input order sets the layer order. Collections set the folders. Names come from the inputs, with tags removed.
 
 ![Diagram: Collections in the Outliner, File Output inputs in order, and the resulting PSD folders and layers.](https://raw.githubusercontent.com/wiki/SimonHeggie/HandOff/images/diagrams/layers-map.png)

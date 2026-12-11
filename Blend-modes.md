@@ -1,5 +1,3 @@
-# Blend modes
-
 Blend modes come from two places: Grease Pencil layer blends inside a View Layer, and a blend tag on the View Layer's name. HandOff delivers both so the file looks the way Blender draws it.
 
 <a id="two-sources"></a>

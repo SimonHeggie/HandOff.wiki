@@ -1,5 +1,3 @@
-# Your first export
-
 This walk-through exports a small character as a layered PSD. It takes a few minutes and covers the steps you repeat for every project.
 
 **You will end with** a PSD whose layers and folders match your Blender layers and Collections, written each time you render.

@@ -1,5 +1,3 @@
-# Glossary
-
 | Term | Meaning |
 | --- | --- |
 | Add (Linear Dodge) | A blend mode that adds a layer's colour to what is below, brightening it. Photoshop calls it Linear Dodge (Add). |

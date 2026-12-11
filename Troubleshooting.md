@@ -1,5 +1,3 @@
-# Troubleshooting
-
 Start with Check Export Status and the Diagnostics section of the panel. Most problems show up there with the layer's name.
 
 <a id="where-to-look"></a>

@@ -1,5 +1,3 @@
-# Vectors, text and fonts
-
 Grease Pencil, 2D curves and text can arrive as editable shapes and live text in SVG and PSD, not just pixels.
 
 ![A shine shape from a production export shown as an editable SVG outline and as a rendered preview.](https://raw.githubusercontent.com/wiki/SimonHeggie/HandOff/images/vector-raster.png)

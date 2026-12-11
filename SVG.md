@@ -1,5 +1,3 @@
-# SVG
-
 SVG delivers Grease Pencil, curves and text as editable paths and live text, in folders that follow your Collections. An animation is one SVG holding every drawing.
 
 <a id="when"></a>

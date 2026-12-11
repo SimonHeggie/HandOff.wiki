@@ -1,5 +1,3 @@
-# PNG, TIFF, JPEG and EXR
-
 PNG, TIFF, JPEG and EXR outputs write one image per layer, or one combined image with Flatten Image. Animations write numbered images.
 
 <a id="when"></a>

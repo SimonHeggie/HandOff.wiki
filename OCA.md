@@ -1,5 +1,3 @@
-# OCA
-
 OCA is an open format for layered animation. HandOff writes an OCA project: one document plus a folder of images, which Krita and other OCA apps can import with timing intact.
 
 <a id="when"></a>

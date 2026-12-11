@@ -1,5 +1,3 @@
-# Install HandOff
-
 Install the add-on ZIP from the release page, enable it, and restart Blender if you replaced an older version.
 
 <a id="requirements"></a>

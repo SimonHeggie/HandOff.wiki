@@ -1,5 +1,3 @@
-# PSD and PSB
-
 PSD gives a painter or animator your layers, folders, blend modes and colour labels, with editable vectors and text where possible. Animations become a Photoshop Video Timeline.
 
 <a id="when"></a>

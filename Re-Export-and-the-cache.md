@@ -1,5 +1,3 @@
-# Re-Export and the cache
-
 HandOff keeps each render in a job folder. Re-Export rebuilds your files from it, so changing names, tags or output settings never needs a new render.
 
 ![Diagram: a render fills a job folder, which builds the outputs. After changing settings, Re-Export builds the outputs again from the same job folder.](https://raw.githubusercontent.com/wiki/SimonHeggie/HandOff/images/diagrams/reexport.png)

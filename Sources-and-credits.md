@@ -1,5 +1,3 @@
-# Sources and credits
-
 <a id="sources"></a>
 
 ## Sources

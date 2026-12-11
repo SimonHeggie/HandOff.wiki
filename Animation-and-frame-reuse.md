@@ -1,5 +1,3 @@
-# Animation and frame reuse
-
 Press Ctrl+F12 to export the frame range. HandOff stores each different drawing once, holds it for as long as it stays the same, and trims it to its own size without moving it.
 
 <a id="render-animation"></a>

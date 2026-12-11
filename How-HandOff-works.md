@@ -1,5 +1,3 @@
-# How HandOff works
-
 HandOff works in two steps. Blender renders as usual, and HandOff keeps a copy of each layer. Then it builds every output you asked for from that copy.
 
 ![Diagram of the HandOff pipeline from View Layers through the File Output node to the outputs.](https://raw.githubusercontent.com/wiki/SimonHeggie/HandOff/images/diagrams/pipeline.png)

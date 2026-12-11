@@ -1,5 +1,3 @@
-# BLEND projects
-
 A BLEND output builds a new Blender project from your artwork: a scene you can rig, or a Video Sequencer project you can edit. It opens in plain Blender, without HandOff.
 
 <a id="when"></a>

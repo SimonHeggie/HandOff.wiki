@@ -1,5 +1,3 @@
-# Naming tags
-
 Add a short tag to the end of a Collection or View Layer name to change how it is delivered. Tags never appear in the delivered names.
 
 ![Diagram of the .merge, .ungroup, .ignore and .ref tags, each shown as a Blender Collection before and the delivered result after.](https://raw.githubusercontent.com/wiki/SimonHeggie/HandOff/images/diagrams/tags.png)
