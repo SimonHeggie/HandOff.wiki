@@ -50,10 +50,6 @@ The Head layer inside the Head folder is expected: the folder comes from the Col
 
 Collection colour tags (right-click a Collection, **Set Color Tag**) become colour labels in PSD and highlights in SVG. A layer takes the label of the nearest coloured Collection above it, even if that folder is removed with `.ungroup`. Apps differ in which labels they show, especially on folders.
 
-![Screenshot of a layered Hatshepsut PSD, with the portrait on the left and folders, blue and gold labels, and the Shine Overlay group visible in the Layers panel.](https://raw.githubusercontent.com/wiki/SimonHeggie/HandOff/images/showcase/hatshepsut-psd-layers.webp)
-
-*In this production PSD, the forearms and sceptres have separate folders and colour labels. The Shine group carries the Overlay blend mode.*
-
 <a id="more"></a>
 
 ## More control

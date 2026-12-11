@@ -43,10 +43,6 @@ Character_Shadow_0001.png     the View Layer Shadow.multiply, frame 1
 
 All tags are removed from file names, blend tags included: an image cannot store a blend mode, so use PSD, OCA or SVG when blends matter. With **Flatten Image** on you get a single combined image per frame. Each format's file is written whole and then moved into place, so a half-written file never replaces a good one.
 
-![A full Hatshepsut pose alongside the separately exported head, left forearm and sceptres on transparent backgrounds.](https://raw.githubusercontent.com/wiki/SimonHeggie/HandOff/images/showcase/hatshepsut-image-assets.webp)
-
-*The combined Hatshepsut render and three individual PNG assets. Each isolated drawing can be delivered on its own for paint-over or cut-out animation.*
-
 <a id="exr"></a>
 
 ## EXR notes

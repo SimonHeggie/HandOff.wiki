@@ -16,9 +16,9 @@ A delivered layer is whatever one File Output input receives. In most projects t
 
 You can also wire inputs by hand, for example through compositor nodes such as a Blur. HandOff follows each input back to its source View Layer to work out its folder. Artwork that passes through compositor effects is delivered as rendered pixels, because the effect only exists in the render.
 
-![The Hatshepsut scene in Blender. Render Layers pass through the Compositor into a File Output node, with HandOff output controls beside the character preview and named View Layers.](https://raw.githubusercontent.com/wiki/SimonHeggie/HandOff/images/showcase/hatshepsut-compositor.webp)
+![Blender Compositor with Render Layers nodes connected to a File Output node. The HandOff sidebar shows enabled PSD, PNG, SVG, FONTS and OCA outputs.](https://raw.githubusercontent.com/wiki/SimonHeggie/HandOff/images/screens/compositor-production.webp)
 
-*The production scene in Blender. The File Output node on the left receives the layers shown on the right, including the eye passes and the separate Shine effect. Multiple exports are enabled on the same node.*
+*Each Render Layers node feeds a named File Output input. The HandOff sidebar shows the formats enabled on that node.*
 
 <a id="render"></a>
 

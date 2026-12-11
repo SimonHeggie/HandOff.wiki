@@ -26,5 +26,5 @@ OCA conventions are credited to Nicolas Dufresne (Duduf) and RxLaboratory.
 ## Images in this manual
 
 - The example character, its screenshots and the result listings come from a small scene made for this manual and exported with this version of HandOff.
-- The Hatshepsut concept, production artwork and screenshots are by Simon Heggie. The output illustrations use images and timing from his project. The artwork retains its original licence.
+- The vector and trimming photographs use exported artwork from Simon Heggie's Hatshepsut project, used with permission. They do not change that artwork's licence.
 - Diagrams are drawn for this manual.

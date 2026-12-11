@@ -43,9 +43,9 @@ The options every output shares are in [All controls](https://github.com/SimonHe
 
 ## What you get
 
-![PhotoCraft-rendered Hatshepsut still with selected facts from the imported PSD layer tree, including the embedded Shine SVG, the additive eye reflections and the Multiply eye shading.](https://raw.githubusercontent.com/wiki/SimonHeggie/HandOff/images/showcase/hatshepsut-photocraft.webp)
+![The exported PSD with separate forearm and sceptre folders, colour labels, and the Shine group set to Overlay in the Layers panel.](https://raw.githubusercontent.com/wiki/SimonHeggie/HandOff/images/screens/psd-layers.webp)
 
-*PhotoCraft opened the production still as a layered PSD. The preview is from PhotoCraft and the layer list is an extract of what it read. The Shine Smart Object contains an [editable SVG](https://github.com/SimonHeggie/HandOff/wiki/SVG#result).*
+*Open the PSD and check the Layers panel for the exported folders, colour labels and blend modes. Expand a folder to inspect its layers.*
 
 A still from the example scene is shown in [Your first export](https://github.com/SimonHeggie/HandOff/wiki/Your-first-export#result). An animation (Ctrl+F12) of the same scene gives:
 
@@ -71,10 +71,6 @@ Character.psd
 ## Animation: the Video Timeline
 
 Each animated layer becomes a Video Group named after the layer, holding one clip per exposure. Clips are numbered from zero (`Head_00000`, `Head_00001`). Every clip in a Video Group is a Smart Object, so all drawings of a layer are edited the same way: double-click a clip to open its drawing. A drawing that comes back is a new clip that shares the earlier clip's source, so editing it once changes both. A layer that never changes is one layer held for the whole animation.
-
-![Three Hatshepsut poses with timing read from the PSD. ForeArm_L has three one-frame Smart Object clips. Head and the Shine Smart Object both span all three frames at 30 frames per second.](https://raw.githubusercontent.com/wiki/SimonHeggie/HandOff/images/showcase/hatshepsut-psd-timeline.webp)
-
-*The Hatshepsut PSD’s Video Timeline data. Each forearm drawing has its own Smart Object clip, and the same head and glint hold across all three frames. The pose previews come from the same render job.*
 
 The timeline starts at the first exported frame, and its length, work area and frame rate follow your render. Zoom, ruler units and canvas framing are up to the receiving app.
 

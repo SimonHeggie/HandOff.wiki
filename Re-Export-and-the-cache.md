@@ -21,8 +21,6 @@ HandOff keeps each render in a job folder. Re-Export rebuilds your files from it
 
 HandOff rebuilds each enabled output that changed or did not finish last time. Outputs already written with the same settings are left as they are. If an output needs something the saved render does not have, for example a precision that was not captured, it is skipped and the status says why.
 
-One three-frame Hatshepsut capture supplied eight exports: a layered PSD still, an animated PSD, an SVG, an OCA package and all four [Blender setups](https://github.com/SimonHeggie/HandOff/wiki/BLEND-projects#setups). The [same three poses](https://github.com/SimonHeggie/HandOff/wiki/Animation-and-frame-reuse#render-animation) appear across the examples in this manual.
-
 <a id="render-again"></a>
 
 ## When you need a new render

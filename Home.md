@@ -2,12 +2,6 @@
 
 HandOff is a Blender add-on that turns one render into the files other artists and apps need: layered Photoshop documents, editable SVG, OCA animation projects for Krita, Blender projects, image sequences and font files.
 
-![Simon Heggie’s painted Hatshepsut concept alongside the finished character with crossed gold sceptres and a striped blue and gold headdress.](https://raw.githubusercontent.com/wiki/SimonHeggie/HandOff/images/showcase/hatshepsut-concept-and-render.webp)
-
-*Hatshepsut by Simon Heggie. The painted character concept is on the left and the layered production still, rendered from the exported PSD by PhotoCraft, is on the right.*
-
-Simon built HandOff to spend less time separating layers, rebuilding folders and recreating timing after a render. The Hatshepsut examples follow one of his character studies from the [Blender Compositor](https://github.com/SimonHeggie/HandOff/wiki/How-HandOff-works#view-layers) into [layered PSD](https://github.com/SimonHeggie/HandOff/wiki/PSD-and-PSB#result), [SVG](https://github.com/SimonHeggie/HandOff/wiki/SVG#result), [OCA](https://github.com/SimonHeggie/HandOff/wiki/OCA#result) and [new Blender projects](https://github.com/SimonHeggie/HandOff/wiki/BLEND-projects#setups).
-
 ![Diagram: Blender View Layers feed Render Layers nodes, which connect to a File Output node. HandOff keeps the render and builds PSD, SVG, OCA, BLEND, image and font outputs from it.](https://raw.githubusercontent.com/wiki/SimonHeggie/HandOff/images/diagrams/pipeline.png)
 
 *One render, several outputs. Every chapter in this manual builds on this picture.*

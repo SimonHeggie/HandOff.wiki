@@ -39,8 +39,6 @@ End a View Layer (or File Output input) name with a blend mode to set that layer
 
 A double underscore works too: `Shadow__multiply` is the same as `Shadow.multiply`. Blend tags go on layers, not Collections. To blend a whole folder, see [Blend modes](https://github.com/SimonHeggie/HandOff/wiki/Blend-modes#folders).
 
-In Hatshepsut’s scene, `Eyes_Shade.multiply` shadows the eyes, `Eyes_Reflect.add` raises the highlights and `Shine.overlay` controls the glint. The [PSD example](https://github.com/SimonHeggie/HandOff/wiki/PSD-and-PSB#result) shows the layer names with the tags removed and the blend modes applied.
-
 <a id="merge-details"></a>
 
 ## How .merge combines layers
