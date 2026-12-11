@@ -174,4 +174,4 @@ Apply wildcard-based propagation to group child directives. Scope: group.
 
 ## Shared cut-out preparation
 
-See [Cut-out artwork and animation](https://github.com/SimonHeggie/HandOff/blob/main/handoff/manual/cutouts.html) for asset bounds, placement and frame reuse. These are shared workflow concepts, not a native Spine rig exporter.
+See [Cut-out artwork and animation](https://github.com/SimonHeggie/HandOff/wiki/Cut-out-artwork) for asset bounds, placement and frame reuse. These are shared workflow concepts, not a native Spine rig exporter.

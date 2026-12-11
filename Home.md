@@ -15,6 +15,7 @@ Make one export first, then choose the chapter for your next task.
 
 ## Export and recover
 
+- [Cut-out artwork and animation](Cut-out-artwork)
 - [Animation (.OCA)](OCA-export)
 - [Vector artwork (.SVG)](SVG-and-vector-artwork)
 - [Deliver fonts](Font-delivery)
@@ -22,7 +23,7 @@ Make one export first, then choose the chapter for your next task.
 
 ## Advanced reference
 
-- [PSD/PSB colour and precision](PSD-and-PSB-colour)
+- [PSD and PSB stills and animation](PSD-and-PSB-colour)
 - [Naming compatibility](Tag-compatibility)
 - [Spine naming reference](Spine-directives)
 - [Photoshop Generator names](Photoshop-Generator)

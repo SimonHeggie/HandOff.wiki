@@ -13,7 +13,7 @@ Highlight.add -> Highlight (Add)
 Shadow.multiply -> Shadow (Multiply)
 ```
 
-If a strict majority of a group's direct pixel layers use the same non-Normal blend mode, HandOff can apply that mode to their group and set the affected children to Normal. Check the composite when mixing modes or working between editors.
+Folders pass through: each layer keeps its own blend mode, so overlapping Add or Multiply layers in one folder still combine with each other. When a folder holds a single blended layer, the folder takes that blend and the layer becomes Normal inside it. The picture is the same either way.
 
 OpenEXR commonly uses dot-separated channel identifiers such as `Layer.R`. HandOff's dot suffixes are authoring directives defined by HandOff; OpenEXR channel names have separate semantics.
 
@@ -44,6 +44,22 @@ Preserve blending behaviour where known to be compatible. Scope: layer,group.
 **The table below lists the modes this writer maps.** The larger cross-application table is a reference, not a list of modes HandOff writes. Check the target document and conversion notices.
 
 The main table is read from HandOff’s actual writer mappings. The optional reference compares OCA, Krita and Photoshop names. Blend-mode calculations and colour handling can vary between applications.
+
+<a id="vse-multiply"></a>
+
+### VSE-only temporary Multiply substitution
+
+Blender’s VSE Multiply can remove artwork in lower channels. HandOff sets the native strip to Darken and retains the authored Multiply mode for other formats. Darken can change the overlap and lose foreground over transparency. See [Blender issue #160912](https://projects.blender.org/blender/blender/issues/160912) and [proposed fix #162854](https://projects.blender.org/blender/blender/pulls/162854).
+
+<a id="add-light"></a>
+
+### Add-mode layers and added light
+
+Blender renders added light over a transparent background as colour with no alpha, which a PNG or PSD layer cannot store on its own. This happens for a View Layer whose drawn Grease Pencil layers all use the Add blend, and for a View Layer name ending in `.add`. HandOff captures that light over black, then stores it with alpha taken from its brightness.
+
+The View Layer name sets how the layer blends in the exported file. Add between Grease Pencil layers only builds the drawing inside its View Layer, so `Shine.overlay` is exported as Overlay. Without a blend name, Add light is exported as Add: Linear Dodge (Add) in PSD, `add` in OCA and Add in Blend Baked. Scene Contents and OpenEXR keep the original light.
+
+**Caution:** 8-bit and 16-bit PNG, PSD and OCA files store display values from 0 to 1. Light brighter than the view transform can show is clipped there. Use OpenEXR or Scene Contents to keep values above 1.0.
 
 | Blend | OCA output | PSD/PSB output |
 | --- | --- | --- |
