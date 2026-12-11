@@ -62,6 +62,10 @@ The example is drawn with Grease Pencil, so each drawing is an SVG; other artwor
 
 Inside the document, names must be unique, so where a folder and its layer share a name one of them gets `(2)` after it. Where a folder holds only one SVG drawing and only carries that drawing's blend mode, the drawing takes the blend and the folder is left out, as with `FX/Shadow.svg` above. With **Don't Generate OCA Parent Folder** on, the document and image folders go straight into your Directory instead, as older versions did.
 
+![Three cropped left-forearm PNG drawings on consecutive OCA frames, with one head PNG held across the frame range.](https://raw.githubusercontent.com/wiki/SimonHeggie/HandOff/images/showcase/hatshepsut-oca-exposures.webp)
+
+*The Hatshepsut OCA package carries three cropped forearm cels and one held head drawing. The frame labels and exposure lengths come from the exported OCA document.*
+
 <a id="vectors"></a>
 
 ## Grease Pencil as SVG or images

@@ -78,6 +78,10 @@ Character.svg     one file; rendered fallbacks are embedded inside it
 
 Folders follow your Collections, exactly as in PSD. Layer names and IDs keep your names; inert `data-` attributes record where each element came from. Live text needs its font installed where the SVG is opened: add a [FONTS](https://github.com/SimonHeggie/HandOff/wiki/Vectors-text-and-fonts#fonts) output.
 
+![The assembled Hatshepsut character beside an isolated Grease Pencil glint rendered from Shine.svg in Inkscape.](https://raw.githubusercontent.com/wiki/SimonHeggie/HandOff/images/showcase/hatshepsut-shine-svg.webp)
+
+*The Grease Pencil glint exports as SVG while the character’s rendered surfaces remain pixels. Inkscape rendered the isolated `Shine.svg` on the right. The same glint is available inside the layered PSD as an embedded Smart Object.*
+
 <a id="apps"></a>
 
 ## Opening it in other apps

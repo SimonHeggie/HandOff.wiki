@@ -20,6 +20,10 @@ Press Ctrl+F12 to export the frame range. HandOff stores each different drawing 
 
 An output with **Still Frame** on writes just the frame chosen in **Frame**, even from an animation render. Use it to get a layered still PSD alongside an OCA animation from one render.
 
+![A looping preview of three Hatshepsut poses, moving from crossed sceptres to lowered arms.](https://raw.githubusercontent.com/wiki/SimonHeggie/HandOff/images/showcase/hatshepsut-pose-preview.webp)
+
+*Three exported poses from Simon Heggie’s Hatshepsut study. Each pose is held here for inspection. See the timing written to [PSD](https://github.com/SimonHeggie/HandOff/wiki/PSD-and-PSB#timeline) and the individual cels written to [OCA](https://github.com/SimonHeggie/HandOff/wiki/OCA#result).*
+
 <a id="frame-reuse"></a>
 
 ## Frame reuse

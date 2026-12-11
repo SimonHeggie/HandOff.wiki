@@ -25,6 +25,10 @@ A BLEND output builds a new Blender project from your artwork: a scene you can r
 | VSE Baked | A Video Sequencer project made of image strips from the render. Grease Pencil becomes pixels. | A portable project that opens anywhere and plays quickly. |
 | VSE Hybrid | Image strips, with live scenes for sources that can transfer safely, such as verified Grease Pencil. | Mixing the two. |
 
+![The four Hatshepsut Blender exports, showing camera renders and the difference between image planes, scene strips, image strips and the hybrid of the two.](https://raw.githubusercontent.com/wiki/SimonHeggie/HandOff/images/showcase/hatshepsut-blender-setups.webp)
+
+*Four projects from the Hatshepsut capture. VSE Scene Strips shows selected tracks from the project. The other three panels show Blender renders. In Hybrid, Shine stays live as a Grease Pencil scene alongside 19 image strips.*
+
 Grease Pencil only transfers as native Grease Pencil when HandOff can confirm its camera and canvas match. Otherwise it is delivered as images, and the notices say why.
 
 <a id="setup"></a>
