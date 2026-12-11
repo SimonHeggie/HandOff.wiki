@@ -1,8 +1,10 @@
 # Sources and credits
 
-<a id="credits"></a>
+<a id="sources"></a>
 
-## Sources and credits
+## Sources
+
+The naming and blend-mode tables are HandOff's own compatibility mapping, written with reference to these sources:
 
 - [Esoteric Software](https://us.esotericsoftware.com/spine-import-psd): Spine User Guide - Import PSD
 - [Adobe](https://helpx.adobe.com/photoshop/desktop/automate-tasks/automation-settings-and-presets/image-asset-generator-naming-syntax.html): Photoshop - Image asset generator naming syntax (2026-10-04)
@@ -17,8 +19,12 @@
 - [Blender Foundation](https://docs.blender.org/manual/en/dev/render/layers/passes.html): Render Passes Reference
 - [Psyop / Cryptomatte contributors](https://github.com/Psyop/Cryptomatte): Cryptomatte Specification
 
-<a id="example-credits"></a>
+OCA conventions are credited to Nicolas Dufresne (Duduf) and RxLaboratory.
 
-## Visual examples
+<a id="images"></a>
 
-Hatshepsut project exports were supplied by Simon Heggie. Documentation diagrams and the forearm animation example use that actual exported artwork. Diagrams are labelled as diagrams. These illustrations do not change the artwork’s licence.
+## Images in this manual
+
+- The example character, its screenshots and the result listings come from a small scene made for this manual and exported with this version of HandOff.
+- The vector and trimming photographs use exported artwork from Simon Heggie's Hatshepsut project, used with permission. They do not change that artwork's licence.
+- Diagrams are drawn for this manual.

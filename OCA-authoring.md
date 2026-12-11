@@ -1,3 +1,3 @@
-# OCA reference
+# This page has moved
 
-See [Animation (.OCA)](https://github.com/SimonHeggie/HandOff/wiki/OCA-export#oca-controls) for the build-specific controls and limitations.
+See [OCA](https://github.com/SimonHeggie/HandOff/wiki/OCA#authoring).
