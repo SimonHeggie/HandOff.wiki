@@ -70,6 +70,10 @@ Character.psd
 
 Each animated layer becomes a Video Group named after the layer, holding one clip per exposure. Clips are numbered from zero (`Head_00000`, `Head_00001`). Every clip in a Video Group is a Smart Object, so all drawings of a layer are edited the same way: double-click a clip to open its drawing. A drawing that comes back is a new clip that shares the earlier clip's source, so editing it once changes both. A layer that never changes is one layer held for the whole animation.
 
+![A three-frame Hatshepsut animation in Photopea. The Timeline has one track per layer with three numbered clips each, and Shine as one clip held across the animation. The Layers panel shows matching Video Groups.](https://raw.githubusercontent.com/wiki/SimonHeggie/HandOff/images/screens/psd-timeline.webp)
+
+*A three-frame animation from the Hatshepsut project in Photopea. Each animated layer is a Video Group with one clip per drawing, shown as its own track in the Timeline. Shine never changes, so it is one clip held for the whole animation.*
+
 The timeline starts at the first exported frame, and its length, work area and frame rate follow your render. Zoom, ruler units and canvas framing are up to the receiving app.
 
 Photoshop plays several drawings on one track only from a Video Group, so animated layers keep their Video Group even with **Use Groups** off. The panel reminds you of this.
